@@ -17,7 +17,7 @@
 
 // [[Rcpp::export]]
 Rcpp::List cpp_build_metabolic_graph(
-    const Eigen::MappedSparseMatrix<double>& S,
+    const Eigen::Map<Eigen::SparseMatrix<double>>& S,
     const std::vector<double>& lb,
     const std::vector<double>& ub,
     Rcpp::IntegerVector exclude_mets,

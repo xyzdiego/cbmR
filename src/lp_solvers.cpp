@@ -26,8 +26,9 @@ inline void atomic_update_max(std::atomic<double>& target, double val) {
 
 }  // namespace
 
-CbmSolution solve_highs_lp(const Eigen::MappedSparseMatrix<double>& S,
-                           const std::vector<double>& lb,
+CbmSolution solve_highs_lp(
+    const Eigen::Map<Eigen::SparseMatrix<double>>& S,
+    const std::vector<double>& lb,
                            const std::vector<double>& ub,
                            const std::vector<double>& c,
                            bool maximize) {
@@ -92,7 +93,7 @@ CbmSolution solve_highs_lp(const Eigen::MappedSparseMatrix<double>& S,
 }
 
 // [[Rcpp::export]]
-Rcpp::List cpp_solve_fba(const Eigen::MappedSparseMatrix<double>& S,
+Rcpp::List cpp_solve_fba(const Eigen::Map<Eigen::SparseMatrix<double>>& S,
                          const std::vector<double>& lb,
                          const std::vector<double>& ub,
                          const std::vector<double>& c,
@@ -102,7 +103,7 @@ Rcpp::List cpp_solve_fba(const Eigen::MappedSparseMatrix<double>& S,
 }
 
 // [[Rcpp::export]]
-Rcpp::List cpp_solve_pfba(const Eigen::MappedSparseMatrix<double>& S,
+Rcpp::List cpp_solve_pfba(const Eigen::Map<Eigen::SparseMatrix<double>>& S,
                           const std::vector<double>& lb,
                           const std::vector<double>& ub,
                           const std::vector<double>& c,
@@ -263,8 +264,9 @@ Rcpp::List cpp_solve_pfba(const Eigen::MappedSparseMatrix<double>& S,
 }
 
 // [[Rcpp::export]]
-Rcpp::DataFrame cpp_solve_fva(const Eigen::MappedSparseMatrix<double>& S,
-                              const std::vector<double>& lb,
+Rcpp::DataFrame cpp_solve_fva(
+    const Eigen::Map<Eigen::SparseMatrix<double>>& S,
+    const std::vector<double>& lb,
                               const std::vector<double>& ub,
                               const std::vector<double>& c,
                               double opt_frac = 1.0,
@@ -539,7 +541,7 @@ Rcpp::DataFrame cpp_solve_fva(const Eigen::MappedSparseMatrix<double>& S,
 }
 
 // [[Rcpp::export]]
-Rcpp::List cpp_solve_gimme(const Eigen::MappedSparseMatrix<double>& S,
+Rcpp::List cpp_solve_gimme(const Eigen::Map<Eigen::SparseMatrix<double>>& S,
                            const std::vector<double>& lb,
                            const std::vector<double>& ub,
                            const std::vector<double>& c,
@@ -718,7 +720,7 @@ Rcpp::List cpp_solve_gimme(const Eigen::MappedSparseMatrix<double>& S,
 }
 
 // [[Rcpp::export]]
-Rcpp::List cpp_solve_eflux(const Eigen::MappedSparseMatrix<double>& S,
+Rcpp::List cpp_solve_eflux(const Eigen::Map<Eigen::SparseMatrix<double>>& S,
                            const std::vector<double>& lb,
                            const std::vector<double>& ub,
                            const std::vector<double>& c,

@@ -464,7 +464,7 @@ Rcpp::NumericVector cpp_map_gpr_expression(Rcpp::CharacterVector gpr_rules,
 
 // [[Rcpp::export]]
 Rcpp::DataFrame cpp_single_gene_ko(
-    const Eigen::MappedSparseMatrix<double>& S,
+    const Eigen::Map<Eigen::SparseMatrix<double>>& S,
     const std::vector<double>& lb,
     const std::vector<double>& ub,
     const std::vector<double>& c,

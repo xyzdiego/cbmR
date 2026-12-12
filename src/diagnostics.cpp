@@ -12,9 +12,10 @@
 #endif
 
 // [[Rcpp::export]]
-Rcpp::List cpp_find_dead_ends(const Eigen::MappedSparseMatrix<double>& S,
-                              const std::vector<double>& lb,
-                              const std::vector<double>& ub) {
+Rcpp::List cpp_find_dead_ends(
+    const Eigen::Map<Eigen::SparseMatrix<double>>& S,
+    const std::vector<double>& lb,
+    const std::vector<double>& ub) {
   const int m = static_cast<int>(S.rows());
   const int n = static_cast<int>(S.cols());
   const double tol = 1e-12;
@@ -132,7 +133,7 @@ Rcpp::List cpp_find_dead_ends(const Eigen::MappedSparseMatrix<double>& S,
 
 // [[Rcpp::export]]
 Rcpp::DataFrame cpp_double_gene_ko(
-    const Eigen::MappedSparseMatrix<double>& S,
+    const Eigen::Map<Eigen::SparseMatrix<double>>& S,
     const std::vector<double>& lb,
     const std::vector<double>& ub,
     const std::vector<double>& c,

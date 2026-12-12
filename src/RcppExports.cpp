@@ -12,12 +12,12 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
 // cpp_find_dead_ends
-Rcpp::List cpp_find_dead_ends(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub);
+Rcpp::List cpp_find_dead_ends(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub);
 RcppExport SEXP _cbmR_cpp_find_dead_ends(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     rcpp_result_gen = Rcpp::wrap(cpp_find_dead_ends(S, lb, ub));
@@ -25,12 +25,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_double_gene_ko
-Rcpp::DataFrame cpp_double_gene_ko(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, Rcpp::CharacterVector gpr_rules, Rcpp::CharacterVector genes, double lethal_frac, int n_threads, bool only_lethal, bool maximize);
+Rcpp::DataFrame cpp_double_gene_ko(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, Rcpp::CharacterVector gpr_rules, Rcpp::CharacterVector genes, double lethal_frac, int n_threads, bool only_lethal, bool maximize);
 RcppExport SEXP _cbmR_cpp_double_gene_ko(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP cSEXP, SEXP gpr_rulesSEXP, SEXP genesSEXP, SEXP lethal_fracSEXP, SEXP n_threadsSEXP, SEXP only_lethalSEXP, SEXP maximizeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type c(cSEXP);
@@ -96,12 +96,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_single_gene_ko
-Rcpp::DataFrame cpp_single_gene_ko(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, Rcpp::CharacterVector gpr_rules, Rcpp::CharacterVector genes, int n_threads, bool maximize);
+Rcpp::DataFrame cpp_single_gene_ko(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, Rcpp::CharacterVector gpr_rules, Rcpp::CharacterVector genes, int n_threads, bool maximize);
 RcppExport SEXP _cbmR_cpp_single_gene_ko(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP cSEXP, SEXP gpr_rulesSEXP, SEXP genesSEXP, SEXP n_threadsSEXP, SEXP maximizeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type c(cSEXP);
@@ -114,12 +114,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_build_metabolic_graph
-Rcpp::List cpp_build_metabolic_graph(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, Rcpp::IntegerVector exclude_mets, std::string projection, bool degree_weighted, bool directed);
+Rcpp::List cpp_build_metabolic_graph(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, Rcpp::IntegerVector exclude_mets, std::string projection, bool degree_weighted, bool directed);
 RcppExport SEXP _cbmR_cpp_build_metabolic_graph(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP exclude_metsSEXP, SEXP projectionSEXP, SEXP degree_weightedSEXP, SEXP directedSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type exclude_mets(exclude_metsSEXP);
@@ -165,12 +165,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_solve_loopless_fba
-Rcpp::List cpp_solve_loopless_fba(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, Rcpp::IntegerVector internal_idx, bool maximize, double tol);
+Rcpp::List cpp_solve_loopless_fba(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, Rcpp::IntegerVector internal_idx, bool maximize, double tol);
 RcppExport SEXP _cbmR_cpp_solve_loopless_fba(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP cSEXP, SEXP internal_idxSEXP, SEXP maximizeSEXP, SEXP tolSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type c(cSEXP);
@@ -182,12 +182,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_solve_loopless_fva
-Rcpp::List cpp_solve_loopless_fva(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, Rcpp::IntegerVector internal_idx, double opt_frac, int n_threads, bool maximize, double time_limit, double mip_gap);
+Rcpp::List cpp_solve_loopless_fva(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, Rcpp::IntegerVector internal_idx, double opt_frac, int n_threads, bool maximize, double time_limit, double mip_gap);
 RcppExport SEXP _cbmR_cpp_solve_loopless_fva(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP cSEXP, SEXP internal_idxSEXP, SEXP opt_fracSEXP, SEXP n_threadsSEXP, SEXP maximizeSEXP, SEXP time_limitSEXP, SEXP mip_gapSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type c(cSEXP);
@@ -202,12 +202,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_solve_fba
-Rcpp::List cpp_solve_fba(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, bool maximize);
+Rcpp::List cpp_solve_fba(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, bool maximize);
 RcppExport SEXP _cbmR_cpp_solve_fba(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP cSEXP, SEXP maximizeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type c(cSEXP);
@@ -217,12 +217,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_solve_pfba
-Rcpp::List cpp_solve_pfba(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, bool maximize, double tol, int l1_n_cols);
+Rcpp::List cpp_solve_pfba(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, bool maximize, double tol, int l1_n_cols);
 RcppExport SEXP _cbmR_cpp_solve_pfba(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP cSEXP, SEXP maximizeSEXP, SEXP tolSEXP, SEXP l1_n_colsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type c(cSEXP);
@@ -234,12 +234,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_solve_fva
-Rcpp::DataFrame cpp_solve_fva(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, double opt_frac, int n_threads, bool maximize);
+Rcpp::DataFrame cpp_solve_fva(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, double opt_frac, int n_threads, bool maximize);
 RcppExport SEXP _cbmR_cpp_solve_fva(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP cSEXP, SEXP opt_fracSEXP, SEXP n_threadsSEXP, SEXP maximizeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type c(cSEXP);
@@ -251,12 +251,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_solve_gimme
-Rcpp::List cpp_solve_gimme(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, Rcpp::NumericVector rxn_expr, double expr_cutoff, double obj_frac, bool maximize);
+Rcpp::List cpp_solve_gimme(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, Rcpp::NumericVector rxn_expr, double expr_cutoff, double obj_frac, bool maximize);
 RcppExport SEXP _cbmR_cpp_solve_gimme(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP cSEXP, SEXP rxn_exprSEXP, SEXP expr_cutoffSEXP, SEXP obj_fracSEXP, SEXP maximizeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type c(cSEXP);
@@ -269,12 +269,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_solve_eflux
-Rcpp::List cpp_solve_eflux(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, Rcpp::NumericVector rxn_expr, double max_bound, bool maximize);
+Rcpp::List cpp_solve_eflux(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, Rcpp::NumericVector rxn_expr, double max_bound, bool maximize);
 RcppExport SEXP _cbmR_cpp_solve_eflux(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP cSEXP, SEXP rxn_exprSEXP, SEXP max_boundSEXP, SEXP maximizeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type c(cSEXP);
@@ -286,12 +286,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_solve_room
-Rcpp::List cpp_solve_room(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& wt_flux, double delta, double eps, double time_limit, double mip_gap, int n_threads);
+Rcpp::List cpp_solve_room(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& wt_flux, double delta, double eps, double time_limit, double mip_gap, int n_threads);
 RcppExport SEXP _cbmR_cpp_solve_room(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP wt_fluxSEXP, SEXP deltaSEXP, SEXP epsSEXP, SEXP time_limitSEXP, SEXP mip_gapSEXP, SEXP n_threadsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type wt_flux(wt_fluxSEXP);
@@ -305,12 +305,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_solve_imat
-Rcpp::List cpp_solve_imat(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, Rcpp::IntegerVector rh_idx, Rcpp::IntegerVector rl_idx, double eps, double time_limit, double mip_gap, int n_threads);
+Rcpp::List cpp_solve_imat(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, Rcpp::IntegerVector rh_idx, Rcpp::IntegerVector rl_idx, double eps, double time_limit, double mip_gap, int n_threads);
 RcppExport SEXP _cbmR_cpp_solve_imat(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP rh_idxSEXP, SEXP rl_idxSEXP, SEXP epsSEXP, SEXP time_limitSEXP, SEXP mip_gapSEXP, SEXP n_threadsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type rh_idx(rh_idxSEXP);
@@ -324,12 +324,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_solve_tinit
-Rcpp::List cpp_solve_tinit(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, Rcpp::NumericVector weights, Rcpp::IntegerVector task_rxn_idx, double eps, double big_m, double time_limit, double mip_gap, int n_threads);
+Rcpp::List cpp_solve_tinit(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, Rcpp::NumericVector weights, Rcpp::IntegerVector task_rxn_idx, double eps, double big_m, double time_limit, double mip_gap, int n_threads);
 RcppExport SEXP _cbmR_cpp_solve_tinit(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP weightsSEXP, SEXP task_rxn_idxSEXP, SEXP epsSEXP, SEXP big_mSEXP, SEXP time_limitSEXP, SEXP mip_gapSEXP, SEXP n_threadsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< Rcpp::NumericVector >::type weights(weightsSEXP);
@@ -344,12 +344,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_solve_optknock
-Rcpp::List cpp_solve_optknock(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, int bio_idx, int target_idx, Rcpp::IntegerVector cand_idx, int max_ko, double min_bio, double big_m, double time_limit, double mip_gap, int n_threads);
+Rcpp::List cpp_solve_optknock(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, int bio_idx, int target_idx, Rcpp::IntegerVector cand_idx, int max_ko, double min_bio, double big_m, double time_limit, double mip_gap, int n_threads);
 RcppExport SEXP _cbmR_cpp_solve_optknock(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP bio_idxSEXP, SEXP target_idxSEXP, SEXP cand_idxSEXP, SEXP max_koSEXP, SEXP min_bioSEXP, SEXP big_mSEXP, SEXP time_limitSEXP, SEXP mip_gapSEXP, SEXP n_threadsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< int >::type bio_idx(bio_idxSEXP);
@@ -366,12 +366,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_find_must_sets
-Rcpp::List cpp_find_must_sets(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& wt_min, const std::vector<double>& wt_max, const std::vector<double>& op_min, const std::vector<double>& op_max, double tol, bool second_order, int n_threads);
+Rcpp::List cpp_find_must_sets(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& wt_min, const std::vector<double>& wt_max, const std::vector<double>& op_min, const std::vector<double>& op_max, double tol, bool second_order, int n_threads);
 RcppExport SEXP _cbmR_cpp_find_must_sets(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP wt_minSEXP, SEXP wt_maxSEXP, SEXP op_minSEXP, SEXP op_maxSEXP, SEXP tolSEXP, SEXP second_orderSEXP, SEXP n_threadsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type wt_min(wt_minSEXP);
@@ -386,12 +386,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_solve_optforce
-Rcpp::List cpp_solve_optforce(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, int bio_idx, int target_idx, double min_bio, Rcpp::IntegerVector must_u_idx, Rcpp::NumericVector must_u_val, Rcpp::IntegerVector must_l_idx, Rcpp::NumericVector must_l_val, Rcpp::IntegerVector ko_cand_idx, int max_interventions, double big_m, double time_limit, double mip_gap, int n_threads);
+Rcpp::List cpp_solve_optforce(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, int bio_idx, int target_idx, double min_bio, Rcpp::IntegerVector must_u_idx, Rcpp::NumericVector must_u_val, Rcpp::IntegerVector must_l_idx, Rcpp::NumericVector must_l_val, Rcpp::IntegerVector ko_cand_idx, int max_interventions, double big_m, double time_limit, double mip_gap, int n_threads);
 RcppExport SEXP _cbmR_cpp_solve_optforce(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP bio_idxSEXP, SEXP target_idxSEXP, SEXP min_bioSEXP, SEXP must_u_idxSEXP, SEXP must_u_valSEXP, SEXP must_l_idxSEXP, SEXP must_l_valSEXP, SEXP ko_cand_idxSEXP, SEXP max_interventionsSEXP, SEXP big_mSEXP, SEXP time_limitSEXP, SEXP mip_gapSEXP, SEXP n_threadsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< int >::type bio_idx(bio_idxSEXP);
@@ -412,12 +412,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_solve_tmfa
-Rcpp::List cpp_solve_tmfa(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, Rcpp::IntegerVector th_rxn_idx, Rcpp::NumericVector dg0_min, Rcpp::NumericVector dg0_max, Rcpp::NumericVector ln_c_min, Rcpp::NumericVector ln_c_max, Rcpp::IntegerVector exclude_met_idx, double rt, double big_k, double eps_dg, double time_limit, double mip_gap, bool maximize, int n_threads);
+Rcpp::List cpp_solve_tmfa(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, Rcpp::IntegerVector th_rxn_idx, Rcpp::NumericVector dg0_min, Rcpp::NumericVector dg0_max, Rcpp::NumericVector ln_c_min, Rcpp::NumericVector ln_c_max, Rcpp::IntegerVector exclude_met_idx, double rt, double big_k, double eps_dg, double time_limit, double mip_gap, bool maximize, int n_threads);
 RcppExport SEXP _cbmR_cpp_solve_tmfa(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP cSEXP, SEXP th_rxn_idxSEXP, SEXP dg0_minSEXP, SEXP dg0_maxSEXP, SEXP ln_c_minSEXP, SEXP ln_c_maxSEXP, SEXP exclude_met_idxSEXP, SEXP rtSEXP, SEXP big_kSEXP, SEXP eps_dgSEXP, SEXP time_limitSEXP, SEXP mip_gapSEXP, SEXP maximizeSEXP, SEXP n_threadsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type c(cSEXP);
@@ -439,12 +439,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_find_mcs
-Rcpp::List cpp_find_mcs(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, int target_idx, double min_target_flux, Rcpp::IntegerVector cand_idx, int max_cut_size, double big_m, double time_limit, double mip_gap, int max_solutions, int n_threads);
+Rcpp::List cpp_find_mcs(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, int target_idx, double min_target_flux, Rcpp::IntegerVector cand_idx, int max_cut_size, double big_m, double time_limit, double mip_gap, int max_solutions, int n_threads);
 RcppExport SEXP _cbmR_cpp_find_mcs(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP target_idxSEXP, SEXP min_target_fluxSEXP, SEXP cand_idxSEXP, SEXP max_cut_sizeSEXP, SEXP big_mSEXP, SEXP time_limitSEXP, SEXP mip_gapSEXP, SEXP max_solutionsSEXP, SEXP n_threadsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< int >::type target_idx(target_idxSEXP);
@@ -461,12 +461,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_find_minimal_media
-Rcpp::List cpp_find_minimal_media(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, int bio_idx, double min_bio, Rcpp::IntegerVector exch_idx, double time_limit, double mip_gap, int n_threads);
+Rcpp::List cpp_find_minimal_media(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, int bio_idx, double min_bio, Rcpp::IntegerVector exch_idx, double time_limit, double mip_gap, int n_threads);
 RcppExport SEXP _cbmR_cpp_find_minimal_media(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP bio_idxSEXP, SEXP min_bioSEXP, SEXP exch_idxSEXP, SEXP time_limitSEXP, SEXP mip_gapSEXP, SEXP n_threadsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< int >::type bio_idx(bio_idxSEXP);
@@ -480,12 +480,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_solve_moma
-Rcpp::List cpp_solve_moma(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& wt_flux);
+Rcpp::List cpp_solve_moma(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& wt_flux);
 RcppExport SEXP _cbmR_cpp_solve_moma(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP wt_fluxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type wt_flux(wt_fluxSEXP);
@@ -494,12 +494,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_generate_warmup_pts
-Rcpp::List cpp_generate_warmup_pts(const Eigen::MappedSparseMatrix<double>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, double opt_frac, int n_warm, int n_threads, unsigned int seed, bool maximize);
+Rcpp::List cpp_generate_warmup_pts(const Eigen::Map<Eigen::SparseMatrix<double>>& S, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c, double opt_frac, int n_warm, int n_threads, unsigned int seed, bool maximize);
 RcppExport SEXP _cbmR_cpp_generate_warmup_pts(SEXP SSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP cSEXP, SEXP opt_fracSEXP, SEXP n_warmSEXP, SEXP n_threadsSEXP, SEXP seedSEXP, SEXP maximizeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type c(cSEXP);
@@ -513,12 +513,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // cpp_sample_achrs
-Rcpp::NumericMatrix cpp_sample_achrs(const Eigen::MappedSparseMatrix<double>& S, Rcpp::NumericMatrix warmup_pts, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c_obj, double req_obj, int n_samples, int thinning, int n_threads, unsigned int seed, int burn_in, bool maximize);
+Rcpp::NumericMatrix cpp_sample_achrs(const Eigen::Map<Eigen::SparseMatrix<double>>& S, Rcpp::NumericMatrix warmup_pts, const std::vector<double>& lb, const std::vector<double>& ub, const std::vector<double>& c_obj, double req_obj, int n_samples, int thinning, int n_threads, unsigned int seed, int burn_in, bool maximize);
 RcppExport SEXP _cbmR_cpp_sample_achrs(SEXP SSEXP, SEXP warmup_ptsSEXP, SEXP lbSEXP, SEXP ubSEXP, SEXP c_objSEXP, SEXP req_objSEXP, SEXP n_samplesSEXP, SEXP thinningSEXP, SEXP n_threadsSEXP, SEXP seedSEXP, SEXP burn_inSEXP, SEXP maximizeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const Eigen::MappedSparseMatrix<double>& >::type S(SSEXP);
+    Rcpp::traits::input_parameter< const Eigen::Map<Eigen::SparseMatrix<double>>& >::type S(SSEXP);
     Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type warmup_pts(warmup_ptsSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type lb(lbSEXP);
     Rcpp::traits::input_parameter< const std::vector<double>& >::type ub(ubSEXP);

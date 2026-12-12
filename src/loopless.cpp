@@ -28,8 +28,9 @@ inline void atomic_update_max_ll(std::atomic<double>& target, double val) {
 // Run CycleFreeFlux (Desouki et al. 2015) projection on a feasible flux v_ref:
 // keeps non-internal exchanges fixed, preserves objective row if requested,
 // clamps internal fluxes toward zero, and minimizes sum_{j in I} |v_j|.
-bool run_cycle_free_projection(const Eigen::MappedSparseMatrix<double>& S,
-                               const std::vector<double>& lb,
+bool run_cycle_free_projection(
+    const Eigen::Map<Eigen::SparseMatrix<double>>& S,
+    const std::vector<double>& lb,
                                const std::vector<double>& ub,
                                const std::vector<double>& c,
                                const std::vector<bool>& is_internal,
@@ -164,8 +165,9 @@ bool run_cycle_free_projection(const Eigen::MappedSparseMatrix<double>& S,
 }  // namespace
 
 // [[Rcpp::export]]
-Rcpp::List cpp_solve_loopless_fba(const Eigen::MappedSparseMatrix<double>& S,
-                                  const std::vector<double>& lb,
+Rcpp::List cpp_solve_loopless_fba(
+    const Eigen::Map<Eigen::SparseMatrix<double>>& S,
+    const std::vector<double>& lb,
                                   const std::vector<double>& ub,
                                   const std::vector<double>& c,
                                   Rcpp::IntegerVector internal_idx,
@@ -278,8 +280,9 @@ Rcpp::List cpp_solve_loopless_fba(const Eigen::MappedSparseMatrix<double>& S,
 }
 
 // [[Rcpp::export]]
-Rcpp::List cpp_solve_loopless_fva(const Eigen::MappedSparseMatrix<double>& S,
-                                  const std::vector<double>& lb,
+Rcpp::List cpp_solve_loopless_fva(
+    const Eigen::Map<Eigen::SparseMatrix<double>>& S,
+    const std::vector<double>& lb,
                                   const std::vector<double>& ub,
                                   const std::vector<double>& c,
                                   Rcpp::IntegerVector internal_idx,

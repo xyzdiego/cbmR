@@ -4,7 +4,7 @@
 #include <cmath>
 
 // [[Rcpp::export]]
-Rcpp::List cpp_solve_moma(const Eigen::MappedSparseMatrix<double>& S,
+Rcpp::List cpp_solve_moma(const Eigen::Map<Eigen::SparseMatrix<double>>& S,
                           const std::vector<double>& lb,
                           const std::vector<double>& ub,
                           const std::vector<double>& wt_flux) {

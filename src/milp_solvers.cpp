@@ -8,7 +8,7 @@
 #endif
 
 // [[Rcpp::export]]
-Rcpp::List cpp_solve_room(const Eigen::MappedSparseMatrix<double> &S,
+Rcpp::List cpp_solve_room(const Eigen::Map<Eigen::SparseMatrix<double>> &S,
                           const std::vector<double> &lb,
                           const std::vector<double> &ub,
                           const std::vector<double> &wt_flux,
@@ -161,7 +161,7 @@ Rcpp::List cpp_solve_room(const Eigen::MappedSparseMatrix<double> &S,
 }
 
 // [[Rcpp::export]]
-Rcpp::List cpp_solve_imat(const Eigen::MappedSparseMatrix<double> &S,
+Rcpp::List cpp_solve_imat(const Eigen::Map<Eigen::SparseMatrix<double>> &S,
                           const std::vector<double> &lb,
                           const std::vector<double> &ub,
                           Rcpp::IntegerVector rh_idx,
@@ -393,7 +393,7 @@ Rcpp::List cpp_solve_imat(const Eigen::MappedSparseMatrix<double> &S,
 }
 
 // [[Rcpp::export]]
-Rcpp::List cpp_solve_tinit(const Eigen::MappedSparseMatrix<double> &S,
+Rcpp::List cpp_solve_tinit(const Eigen::Map<Eigen::SparseMatrix<double>> &S,
                            const std::vector<double> &lb,
                            const std::vector<double> &ub,
                            Rcpp::NumericVector weights,
@@ -672,8 +672,9 @@ Rcpp::List cpp_solve_tinit(const Eigen::MappedSparseMatrix<double> &S,
 }
 
 // [[Rcpp::export]]
-Rcpp::List cpp_solve_optknock(const Eigen::MappedSparseMatrix<double> &S,
-                              const std::vector<double> &lb,
+Rcpp::List cpp_solve_optknock(
+    const Eigen::Map<Eigen::SparseMatrix<double>> &S,
+    const std::vector<double> &lb,
                               const std::vector<double> &ub, int bio_idx,
                               int target_idx, Rcpp::IntegerVector cand_idx,
                               int max_ko, double min_bio, double big_m = 1000.0,
@@ -949,7 +950,8 @@ Rcpp::List cpp_solve_optknock(const Eigen::MappedSparseMatrix<double> &S,
 
 // [[Rcpp::export]]
 Rcpp::List cpp_find_must_sets(
-    const Eigen::MappedSparseMatrix<double> &S, const std::vector<double> &lb,
+    const Eigen::Map<Eigen::SparseMatrix<double>> &S,
+    const std::vector<double> &lb,
     const std::vector<double> &ub, const std::vector<double> &wt_min,
     const std::vector<double> &wt_max, const std::vector<double> &op_min,
     const std::vector<double> &op_max, double tol = 1e-6,
@@ -1178,7 +1180,8 @@ Rcpp::List cpp_find_must_sets(
 
 // [[Rcpp::export]]
 Rcpp::List cpp_solve_optforce(
-    const Eigen::MappedSparseMatrix<double> &S, const std::vector<double> &lb,
+    const Eigen::Map<Eigen::SparseMatrix<double>> &S,
+    const std::vector<double> &lb,
     const std::vector<double> &ub, int bio_idx, int target_idx, double min_bio,
     Rcpp::IntegerVector must_u_idx, Rcpp::NumericVector must_u_val,
     Rcpp::IntegerVector must_l_idx, Rcpp::NumericVector must_l_val,
@@ -1633,7 +1636,7 @@ Rcpp::List cpp_solve_optforce(
 // and excluding fixed-activity species (H2O, H+) from RT * S^T * ln(c).
 // [[Rcpp::export]]
 Rcpp::List
-cpp_solve_tmfa(const Eigen::MappedSparseMatrix<double> &S,
+cpp_solve_tmfa(const Eigen::Map<Eigen::SparseMatrix<double>> &S,
                const std::vector<double> &lb, const std::vector<double> &ub,
                const std::vector<double> &c, Rcpp::IntegerVector th_rxn_idx,
                Rcpp::NumericVector dg0_min, Rcpp::NumericVector dg0_max,
@@ -1908,7 +1911,7 @@ cpp_solve_tmfa(const Eigen::MappedSparseMatrix<double> &S,
 }
 
 // [[Rcpp::export]]
-Rcpp::List cpp_find_mcs(const Eigen::MappedSparseMatrix<double> &S,
+Rcpp::List cpp_find_mcs(const Eigen::Map<Eigen::SparseMatrix<double>> &S,
                         const std::vector<double> &lb,
                         const std::vector<double> &ub, int target_idx,
                         double min_target_flux, Rcpp::IntegerVector cand_idx,
@@ -2173,8 +2176,9 @@ Rcpp::List cpp_find_mcs(const Eigen::MappedSparseMatrix<double> &S,
 }
 
 // [[Rcpp::export]]
-Rcpp::List cpp_find_minimal_media(const Eigen::MappedSparseMatrix<double> &S,
-                                  const std::vector<double> &lb,
+Rcpp::List cpp_find_minimal_media(
+    const Eigen::Map<Eigen::SparseMatrix<double>> &S,
+    const std::vector<double> &lb,
                                   const std::vector<double> &ub, int bio_idx,
                                   double min_bio, Rcpp::IntegerVector exch_idx,
                                   double time_limit = 60.0,

@@ -14,7 +14,7 @@
 
 // [[Rcpp::export]]
 Rcpp::List cpp_generate_warmup_pts(
-    const Eigen::MappedSparseMatrix<double>& S,
+    const Eigen::Map<Eigen::SparseMatrix<double>>& S,
     const std::vector<double>& lb,
     const std::vector<double>& ub,
     const std::vector<double>& c,
@@ -253,7 +253,7 @@ Rcpp::List cpp_generate_warmup_pts(
 
 // [[Rcpp::export]]
 Rcpp::NumericMatrix cpp_sample_achrs(
-    const Eigen::MappedSparseMatrix<double>& S,
+    const Eigen::Map<Eigen::SparseMatrix<double>>& S,
     Rcpp::NumericMatrix warmup_pts,
     const std::vector<double>& lb,
     const std::vector<double>& ub,
