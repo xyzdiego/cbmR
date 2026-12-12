@@ -103,6 +103,13 @@ if [ -z "${HIGHS_LIBS}" ]; then
   "${CMAKE_BIN}" --install "${PKG_DIR}/src/highs_build/build" \
     --config Release
   rm -rf src/highs_build src/highs_install/share
+  for hdr in src/highs_install/include/highs/HConfig.h \
+             src/highs_install/include/highs/highs_export.h \
+             src/highs_install/include/highs_export.h; do
+    if [ -f "${hdr}" ]; then
+      tr -d '\r' < "${hdr}" > "${hdr}.tmp" && mv "${hdr}.tmp" "${hdr}"
+    fi
+  done
 
   HIGHS_CFLAGS="-I./highs_install/include/highs -I./highs_install/include"
   if [ -f "src/highs_install/lib/libhighs_extras.a" ]; then

@@ -49,13 +49,25 @@ inline void reset_highs_scheduler(bool blocking = true) {
   }
 }
 
+// Under MinGW-w64 GCC emulated TLS, stopping HiGHS scheduler worker threads
+// segfaults in ~ExecutorHandle() (ERGO-Code/HiGHS#3904). Keep HiGHS MILP
+// task scheduler single-threaded on MinGW; OpenMP loops remain parallel.
+inline int effective_highs_milp_threads(int n_threads) {
+#if defined(__MINGW32__) || defined(__MINGW64__)
+  (void)n_threads;
+  return 1;
+#else
+  return (n_threads > 1) ? n_threads : 1;
+#endif
+}
+
 // RAII guard for HiGHS's global thread pool around multi-threaded MILP solves.
 // Declare before the local Highs instance so ~Highs() runs prior to teardown.
 struct HighsSchedulerGuard {
   bool reset_on_exit;
 
   explicit HighsSchedulerGuard(int n_threads)
-      : reset_on_exit(n_threads > 1) {
+      : reset_on_exit(effective_highs_milp_threads(n_threads) > 1) {
     if (reset_on_exit) {
       reset_highs_scheduler(true);
     }
@@ -75,7 +87,7 @@ inline void configure_highs_milp(Highs& highs,
                                  double time_limit,
                                  double mip_gap,
                                  int n_threads = 1) {
-  const int eff_threads = (n_threads > 1) ? n_threads : 1;
+  const int eff_threads = effective_highs_milp_threads(n_threads);
   highs.setOptionValue("output_flag", false);
   if (eff_threads > 1) {
     highs.setOptionValue("parallel", "on");
