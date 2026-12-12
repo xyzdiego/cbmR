@@ -1,15 +1,23 @@
 ---
 title: "Transcriptomic Integration, Thermodynamics, and Network Topology"
-format:
-  html:
+output:
+  rmarkdown::html_vignette:
     toc: true
-    minimal: true
-    fig-dpi: 110
 vignette: >
   %\VignetteIndexEntry{Transcriptomic Integration, Thermodynamics, and Network Topology}
-  %\VignetteEngine{quarto::html}
+  %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  dpi = 110,
+  fig.width = 7,
+  fig.height = 4.5
+)
+```
 
 Beyond pure stoichiometry, `cbmR` includes solvers for context-specific
 transcriptomic integration, thermodynamic flux feasibility, uniform polytope

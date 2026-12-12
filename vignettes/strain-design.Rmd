@@ -1,15 +1,23 @@
 ---
 title: "Strain Design and Perturbation Modeling"
-format:
-  html:
+output:
+  rmarkdown::html_vignette:
     toc: true
-    minimal: true
-    fig-dpi: 110
 vignette: >
   %\VignetteIndexEntry{Strain Design and Perturbation Modeling}
-  %\VignetteEngine{quarto::html}
+  %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  dpi = 110,
+  fig.width = 7,
+  fig.height = 4.5
+)
+```
 
 Predicting how a metabolic network responds to genetic deletions and choosing
 interventions that couple chemical production to growth require QP and MILP

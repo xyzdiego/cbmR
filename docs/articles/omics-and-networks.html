@@ -9,9 +9,7 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="omics-and-networks_files/libs/quarto-html/popper.min.js"></script><script src="omics-and-networks_files/libs/quarto-html/tippy.umd.min.js"></script><link href="omics-and-networks_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="omics-and-networks_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Transcriptomic Integration, Thermodynamics, and Network Topology">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Transcriptomic Integration, Thermodynamics, and Network Topology">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -50,30 +48,40 @@
 
 
   </div>
-</nav><div class="container template-quarto">
+</nav><div class="container template-article">
+
+
+
+
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Transcriptomic Integration, Thermodynamics, and Network Topology</h1>
-
-
-
-
-      <small class="dont-index">Source: <a href="https://github.com/xyzdiego/cbmR/blob/HEAD/vignettes/omics-and-networks.qmd" class="external-link"><code>vignettes/omics-and-networks.qmd</code></a></small>
-      <div class="d-none name"><code></code></div>
+            
+      
+      <small class="dont-index">Source: <a href="https://github.com/xyzdiego/cbmR/blob/HEAD/vignettes/omics-and-networks.Rmd" class="external-link"><code>vignettes/omics-and-networks.Rmd</code></a></small>
+      <div class="d-none name"><code>omics-and-networks.Rmd</code></div>
     </div>
 
-
-
-
-
-
-    <p>Beyond pure stoichiometry, <code>cbmR</code> includes solvers for context-specific transcriptomic integration, thermodynamic flux feasibility, uniform polytope sampling, and metabolic network proximity.</p>
-<section class="level2"><h2 id="mapping-expression-onto-gpr-rules-and-context-specific-solvers">Mapping expression onto GPR rules and context-specific solvers<a class="anchor" aria-label="anchor" href="#mapping-expression-onto-gpr-rules-and-context-specific-solvers"></a>
+    
+    
+<p>Beyond pure stoichiometry, <code>cbmR</code> includes solvers for
+context-specific transcriptomic integration, thermodynamic flux
+feasibility, uniform polytope sampling, and metabolic network
+proximity.</p>
+<div class="section level2">
+<h2 id="mapping-expression-onto-gpr-rules-and-context-specific-solvers">Mapping expression onto GPR rules and context-specific solvers<a class="anchor" aria-label="anchor" href="#mapping-expression-onto-gpr-rules-and-context-specific-solvers"></a>
 </h2>
-<p>The package includes a <strong>synthetic benchmark expression table</strong> (<code>inst/extdata/ecoli_transcriptomics.csv</code>) generated for all 137 genes of <em>E. coli</em> core to contrast aerobic respiration against anaerobic fermentation. <code><a href="../reference/map_gene_expression.html">map_gene_expression()</a></code> evaluates GPR trees using <code>min</code> across <code>AND</code> enzyme complexes and either <code>max</code> (<code>sum_or = FALSE</code>, GIMME/iMAT) or <code>sum</code> (<code>sum_or = TRUE</code>, E-Flux) across <code>OR</code> isoenzymes.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
+<p>The package includes a <strong>synthetic benchmark expression
+table</strong> (<code>inst/extdata/ecoli_transcriptomics.csv</code>)
+generated for all 137 genes of <em>E. coli</em> core to contrast aerobic
+respiration against anaerobic fermentation.
+<code><a href="../reference/map_gene_expression.html">map_gene_expression()</a></code> evaluates GPR trees using
+<code>min</code> across <code>AND</code> enzyme complexes and either
+<code>max</code> (<code>sum_or = FALSE</code>, GIMME/iMAT) or
+<code>sum</code> (<code>sum_or = TRUE</code>, E-Flux) across
+<code>OR</code> isoenzymes.</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/xyzdiego/cbmR" class="external-link">cbmR</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">json_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"ecoli_core.json"</span>, package <span class="op">=</span> <span class="st">"cbmR"</span><span class="op">)</span></span>
@@ -93,20 +101,19 @@
 <span>  expr_max <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="va">rxn_max</span><span class="op">[</span><span class="va">key_rxns</span><span class="op">]</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
 <span>  expr_sum <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="va">rxn_sum</span><span class="op">[</span><span class="va">key_rxns</span><span class="op">]</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
 <span>  stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  rxn_id expr_max expr_sum
-1    PFK    92.05   180.49
-2  LDH_D    98.80   172.50
-3    PFL    80.38   268.86
-4  CYTBD     5.15     7.91
-5     CS     3.69     3.69
-6 ATPS4r     1.77     3.54</code></pre>
-</div>
-</div>
-<p>Using the anaerobic profile, we can compare two LP methods (<code><a href="../reference/run_eflux.html">run_eflux()</a></code>, <code><a href="../reference/run_gimme.html">run_gimme()</a></code>) and two MILP reconstruction methods (<code><a href="../reference/run_imat.html">run_imat()</a></code>, <code><a href="../reference/run_tinit.html">run_tinit()</a></code>):</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt;   rxn_id expr_max expr_sum</span></span>
+<span><span class="co">#&gt; 1    PFK    92.05   180.49</span></span>
+<span><span class="co">#&gt; 2  LDH_D    98.80   172.50</span></span>
+<span><span class="co">#&gt; 3    PFL    80.38   268.86</span></span>
+<span><span class="co">#&gt; 4  CYTBD     5.15     7.91</span></span>
+<span><span class="co">#&gt; 5     CS     3.69     3.69</span></span>
+<span><span class="co">#&gt; 6 ATPS4r     1.77     3.54</span></span></code></pre></div>
+<p>Using the anaerobic profile, we can compare two LP methods
+(<code><a href="../reference/run_eflux.html">run_eflux()</a></code>, <code><a href="../reference/run_gimme.html">run_gimme()</a></code>) and two MILP
+reconstruction methods (<code><a href="../reference/run_imat.html">run_imat()</a></code>,
+<code><a href="../reference/run_tinit.html">run_tinit()</a></code>):</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">eflux_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/run_eflux.html">run_eflux</a></span><span class="op">(</span><span class="va">mod</span>, <span class="va">expr_ana</span>, max_bound <span class="op">=</span> <span class="fl">1000.0</span><span class="op">)</span></span>
 <span><span class="va">gimme_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/run_gimme.html">run_gimme</a></span><span class="op">(</span><span class="va">mod</span>, <span class="va">expr_ana</span>, cutoff <span class="op">=</span> <span class="fl">15.0</span>, obj_frac <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span></span>
 <span><span class="va">imat_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/run_imat.html">run_imat</a></span><span class="op">(</span></span>
@@ -140,20 +147,27 @@
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"active=%d"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">tinit_res</span><span class="op">$</span><span class="va">active_rxns</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  method  status               summary
-1 E-Flux Optimal            obj=0.3409
-2  GIMME Optimal inconsistency=1121.58
-3   iMAT Optimal              score=32
-4  tINIT Optimal             active=56</code></pre>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt;   method  status               summary</span></span>
+<span><span class="co">#&gt; 1 E-Flux Optimal            obj=0.3409</span></span>
+<span><span class="co">#&gt; 2  GIMME Optimal inconsistency=1121.58</span></span>
+<span><span class="co">#&gt; 3   iMAT Optimal              score=32</span></span>
+<span><span class="co">#&gt; 4  tINIT Optimal             active=56</span></span></code></pre></div>
 </div>
-</div>
-</section><section class="level2"><h2 id="eliminating-futile-cycles-with-tmfa">Eliminating futile cycles with TMFA<a class="anchor" aria-label="anchor" href="#eliminating-futile-cycles-with-tmfa"></a>
+<div class="section level2">
+<h2 id="eliminating-futile-cycles-with-tmfa">Eliminating futile cycles with TMFA<a class="anchor" aria-label="anchor" href="#eliminating-futile-cycles-with-tmfa"></a>
 </h2>
-<p>Stoichiometric balance alone permits thermodynamically impossible internal loops (<code>v2: A -&gt; B</code> and <code>v3: B -&gt; A</code> both carrying large positive flux). <code><a href="../reference/run_tmfa.html">run_tmfa()</a></code> uses a two-binary MILP coupling directionality to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>r</mi></msub><msup><mi>G</mi><mo>′</mo></msup><mo>=</mo><msub><mi mathvariant="normal">Δ</mi><mi>r</mi></msub><msup><mi>G</mi><mo>′</mo></msup><msup><mi></mi><mn>0</mn></msup><mo>+</mo><mi>R</mi><mi>T</mi><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><msub><mi>c</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\Delta_r G' = \Delta_r G'^0 + R T \sum_i S_{ij} \ln c_i</annotation></semantics></math>, allowing inactive reactions (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>j</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_j = 0</annotation></semantics></math>) at equilibrium while excluding aqueous water and protons from the concentration sum by default.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
+<p>Stoichiometric balance alone permits thermodynamically impossible
+internal loops (<code>v2: A -&gt; B</code> and
+<code>v3: B -&gt; A</code> both carrying large positive flux).
+<code><a href="../reference/run_tmfa.html">run_tmfa()</a></code> uses a two-binary MILP coupling directionality
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>r</mi></msub><msup><mi>G</mi><mo>′</mo></msup><mo>=</mo><msub><mi mathvariant="normal">Δ</mi><mi>r</mi></msub><msup><mi>G</mi><mo>′</mo></msup><msup><mi></mi><mn>0</mn></msup><mo>+</mo><mi>R</mi><mi>T</mi><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><msub><mi>c</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\Delta_r G' = \Delta_r G'^0 + R T \sum_i S_{ij} \ln c_i</annotation></semantics></math>,
+allowing inactive reactions
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>j</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_j = 0</annotation></semantics></math>)
+at equilibrium while excluding aqueous water and protons from the
+concentration sum by default.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">s_cyc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>    <span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span>,  <span class="fl">1</span>,  <span class="fl">0</span>,</span>
@@ -185,16 +199,19 @@
 <span>  <span class="st">"Futile cycle -&gt; FBA (v2=%.1f, v3=%.1f) | TMFA (v2=%.1f, v3=%.1f)\n"</span>,</span>
 <span>  <span class="va">fba_cyc</span><span class="op">$</span><span class="va">fluxes</span><span class="op">$</span><span class="va">flux</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="va">fba_cyc</span><span class="op">$</span><span class="va">fluxes</span><span class="op">$</span><span class="va">flux</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span>,</span>
 <span>  <span class="va">tmfa_cyc</span><span class="op">$</span><span class="va">fluxes</span><span class="op">$</span><span class="va">flux</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="va">tmfa_cyc</span><span class="op">$</span><span class="va">fluxes</span><span class="op">$</span><span class="va">flux</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span></span>
-<span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Futile cycle -&gt; FBA (v2=100.0, v3=90.0) | TMFA (v2=10.0, v3=0.0)</code></pre>
+<span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Futile cycle -&gt; FBA (v2=100.0, v3=90.0) | TMFA (v2=10.0, v3=0.0)</span></span></code></pre></div>
 </div>
-</div>
-</section><section class="level2"><h2 id="uniform-flux-sampling-with-achrs">Uniform flux sampling with ACHRS<a class="anchor" aria-label="anchor" href="#uniform-flux-sampling-with-achrs"></a>
+<div class="section level2">
+<h2 id="uniform-flux-sampling-with-achrs">Uniform flux sampling with ACHRS<a class="anchor" aria-label="anchor" href="#uniform-flux-sampling-with-achrs"></a>
 </h2>
-<p><code><a href="../reference/run_achrs.html">run_achrs()</a></code> samples the steady-state polytope in parallel while enforcing both <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S v = 0</annotation></semantics></math>, box bounds, and the objective half-space <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi>T</mi></msup><mi>v</mi><mo>≥</mo><mi>f</mi><mo>⋅</mo><msup><mi>z</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">c^T v \ge f \cdot z^*</annotation></semantics></math> at every Hit-and-Run step.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/run_achrs.html">run_achrs()</a></code> samples the steady-state polytope in
+parallel while enforcing both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S v = 0</annotation></semantics></math>,
+box bounds, and the objective half-space
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi>T</mi></msup><mi>v</mi><mo>≥</mo><mi>f</mi><mo>⋅</mo><msup><mi>z</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">c^T v \ge f \cdot z^*</annotation></semantics></math>
+at every Hit-and-Run step.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fba_opt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/run_fba.html">run_fba</a></span><span class="op">(</span><span class="va">mod</span><span class="op">)</span><span class="op">$</span><span class="va">obj_val</span></span>
 <span><span class="va">smp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/run_achrs.html">run_achrs</a></span><span class="op">(</span></span>
 <span>  model <span class="op">=</span> <span class="va">mod</span>,</span>
@@ -210,16 +227,19 @@
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span></span>
 <span>  <span class="st">"ACHRS %dx%d | max|S*v| = %.2e | min(c^T v / z*) = %.4f\n"</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">smp</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">smp</span><span class="op">)</span>, <span class="va">sv_err</span>, <span class="va">min_bio_frac</span></span>
-<span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>ACHRS 95x200 | max|S*v| = 2.20e-12 | min(c^T v / z*) = 0.9000</code></pre>
+<span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; ACHRS 95x200 | max|S*v| = 4.90e-12 | min(c^T v / z*) = 0.9000</span></span></code></pre></div>
 </div>
-</div>
-</section><section class="level2"><h2 id="metabolic-graph-projection-and-network-proximity">Metabolic graph projection and network proximity<a class="anchor" aria-label="anchor" href="#metabolic-graph-projection-and-network-proximity"></a>
+<div class="section level2">
+<h2 id="metabolic-graph-projection-and-network-proximity">Metabolic graph projection and network proximity<a class="anchor" aria-label="anchor" href="#metabolic-graph-projection-and-network-proximity"></a>
 </h2>
-<p>To test whether a pathway or differentially expressed gene set clusters in metabolic topology, we exclude high-degree currency metabolites and compute degree-stratified permutation Z-scores and Phipson-Smyth empirical p-values via <code><a href="../reference/build_metabolic_graph.html">build_metabolic_graph()</a></code> and <code><a href="../reference/calc_network_proximity.html">calc_network_proximity()</a></code>.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
+<p>To test whether a pathway or differentially expressed gene set
+clusters in metabolic topology, we exclude high-degree currency
+metabolites and compute degree-stratified permutation Z-scores and
+Phipson-Smyth empirical p-values via
+<code><a href="../reference/build_metabolic_graph.html">build_metabolic_graph()</a></code> and
+<code><a href="../reference/calc_network_proximity.html">calc_network_proximity()</a></code>.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">currency_pat</span> <span class="op">&lt;-</span> <span class="st">"^(h2o|h|atp|adp|amp|pi|nad|nadh|nadp|nadph|coa)_"</span></span>
 <span><span class="va">currency_mets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grep</a></span><span class="op">(</span><span class="va">currency_pat</span>, <span class="va">mod</span><span class="op">$</span><span class="va">met_ids</span>, value <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
@@ -263,24 +283,24 @@
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span></span>
 <span>  <span class="st">"Intra-glycolysis          -&gt; d_obs = %.3f | Z = %.2f | p = %.4f\n"</span>,</span>
 <span>  <span class="va">prox_intra</span><span class="op">$</span><span class="va">d_obs</span>, <span class="va">prox_intra</span><span class="op">$</span><span class="va">z_score</span>, <span class="va">prox_intra</span><span class="op">$</span><span class="va">p_value</span></span>
-<span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code><span><span class="va">Intra</span><span class="op">-</span><span class="va">glycolysis</span>          <span class="op">-&gt;</span> <span class="va">d_obs</span> <span class="op">=</span> <span class="fl">0.000</span> <span class="op">|</span> <span class="va">Z</span> <span class="op">=</span> <span class="op">-</span><span class="fl">5.21</span> <span class="op">|</span> <span class="va">p</span> <span class="op">=</span> <span class="fl">0.0020</span></span></code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span></span>
+<span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Intra-glycolysis          -&gt; d_obs = 0.000 | Z = -5.21 | p = 0.0020</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span></span>
 <span>  <span class="st">"Glycolysis vs fermentation -&gt; d_obs = %.3f | Z = %.2f | p = %.4f\n"</span>,</span>
 <span>  <span class="va">prox_cross</span><span class="op">$</span><span class="va">d_obs</span>, <span class="va">prox_cross</span><span class="op">$</span><span class="va">z_score</span>, <span class="va">prox_cross</span><span class="op">$</span><span class="va">p_value</span></span>
-<span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Glycolysis vs fermentation -&gt; d_obs = 1.923 | Z = 1.76 | p = 0.9760</code></pre>
+<span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Glycolysis vs fermentation -&gt; d_obs = 1.923 | Z = 1.76 | p = 0.9760</span></span></code></pre></div>
 </div>
-</div>
-</section><section class="level2"><h2 id="proteome-allocation-and-overflow-metabolism-smoment">Proteome allocation and overflow metabolism (sMOMENT)<a class="anchor" aria-label="anchor" href="#proteome-allocation-and-overflow-metabolism-smoment"></a>
+<div class="section level2">
+<h2 id="proteome-allocation-and-overflow-metabolism-smoment">Proteome allocation and overflow metabolism (sMOMENT)<a class="anchor" aria-label="anchor" href="#proteome-allocation-and-overflow-metabolism-smoment"></a>
 </h2>
-<p>Standard FBA predicts pure aerobic respiration regardless of glucose uptake rate. Adding a global metabolic enzyme mass budget via <code><a href="../reference/run_smoment.html">run_smoment()</a></code> and the bundled kinetic dataset (<code>inst/extdata/ecoli_kinetics.csv</code>) reproduces aerobic acetate overflow as glucose uptake increases from <code>-5</code> to <code>-20</code> mmol/gDW/h:</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
+<p>Standard FBA predicts pure aerobic respiration regardless of glucose
+uptake rate. Adding a global metabolic enzyme mass budget via
+<code><a href="../reference/run_smoment.html">run_smoment()</a></code> and the bundled kinetic dataset
+(<code>inst/extdata/ecoli_kinetics.csv</code>) reproduces aerobic
+acetate overflow as glucose uptake increases from <code>-5</code> to
+<code>-20</code> mmol/gDW/h:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">kin_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"ecoli_kinetics.csv"</span>, package <span class="op">=</span> <span class="st">"cbmR"</span><span class="op">)</span></span>
 <span><span class="va">kin_df</span> <span class="op">&lt;-</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="va">kin_path</span>, stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span></span>
@@ -301,194 +321,40 @@
 <span>    stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="va">ov_rows</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  glc_lb growth acetate proteome_g shadow_price
-1     -5 0.4156   0.000     0.1918        0.000
-2    -10 0.7544   5.145     0.2500        1.401
-3    -15 0.8401  12.730     0.2500        3.741
-4    -20 0.8401  12.730     0.2500        3.741</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mod_hi</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="va">ov_rows</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   glc_lb growth acetate proteome_g shadow_price</span></span>
+<span><span class="co">#&gt; 1     -5 0.4156   0.000     0.1918        0.000</span></span>
+<span><span class="co">#&gt; 2    -10 0.7544   5.145     0.2500        1.401</span></span>
+<span><span class="co">#&gt; 3    -15 0.8401  12.730     0.2500        3.741</span></span>
+<span><span class="co">#&gt; 4    -20 0.8401  12.730     0.2500        3.741</span></span>
+<span></span>
+<span><span class="va">mod_hi</span> <span class="op">&lt;-</span> <span class="va">mod</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">mod_hi</span><span class="op">$</span><span class="fu">set_bounds</span><span class="op">(</span><span class="st">"EX_glc__D_e"</span>, lb <span class="op">=</span> <span class="op">-</span><span class="fl">15</span><span class="op">)</span></span>
 <span><span class="va">sm_hi</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/run_smoment.html">run_smoment</a></span><span class="op">(</span><span class="va">mod_hi</span>, <span class="va">kin_df</span>, p_tot <span class="op">=</span> <span class="fl">0.25</span>, sigma <span class="op">=</span> <span class="fl">0.5</span>, method <span class="op">=</span> <span class="st">"pfba"</span><span class="op">)</span></span>
 <span><span class="va">prot_diag</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/analyze_proteome_allocation.html">analyze_proteome_allocation</a></span><span class="op">(</span><span class="va">sm_hi</span>, top_n <span class="op">=</span> <span class="fl">8L</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">prot_diag</span><span class="op">$</span><span class="va">subsystems</span>, <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>                  subsystem n_rxns proteome_mass_g proteome_fraction
-1 Oxidative Phosphorylation      4     0.144586664        0.57834666
-2                Glycolysis     10     0.042711883        0.17084753
-3                 TCA Cycle      5     0.037029685        0.14811874
-4       Nitrogen Metabolism      2     0.012746489        0.05098595
-5               Anaplerosis      1     0.004814839        0.01925936
-  proteome_pct
-1    57.834666
-2    17.084753
-3    14.811874
-4     5.098595
-5     1.925936</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"ggplot2"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">prot_diag</span><span class="op">$</span><span class="va">subsystems</span>, <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="co">#&gt;                   subsystem n_rxns proteome_mass_g proteome_fraction</span></span>
+<span><span class="co">#&gt; 1 Oxidative Phosphorylation      4     0.144586664        0.57834666</span></span>
+<span><span class="co">#&gt; 2                Glycolysis     10     0.042711883        0.17084753</span></span>
+<span><span class="co">#&gt; 3                 TCA Cycle      5     0.037029685        0.14811874</span></span>
+<span><span class="co">#&gt; 4       Nitrogen Metabolism      2     0.012746489        0.05098595</span></span>
+<span><span class="co">#&gt; 5               Anaplerosis      1     0.004814839        0.01925936</span></span>
+<span><span class="co">#&gt;   proteome_pct</span></span>
+<span><span class="co">#&gt; 1    57.834666</span></span>
+<span><span class="co">#&gt; 2    17.084753</span></span>
+<span><span class="co">#&gt; 3    14.811874</span></span>
+<span><span class="co">#&gt; 4     5.098595</span></span>
+<span><span class="co">#&gt; 5     1.925936</span></span>
+<span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"ggplot2"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/plot_proteome_allocation.html">plot_proteome_allocation</a></span><span class="op">(</span><span class="va">sm_hi</span>, top_n <span class="op">=</span> <span class="fl">10L</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<div class="cell-output-display">
-<div>
-<figure><p><img src="omics-and-networks_files/figure-html/smoment-overflow-1.png" width="770"></p>
-</figure>
+<p><img src="omics-and-networks_files/figure-html/smoment-overflow-1.png" class="r-plt" alt="" width="770"></p>
 </div>
-</div>
-</div>
-</section><script id="quarto-html-after-body" type="application/javascript">
-  window.document.addEventListener("DOMContentLoaded", function (event) {
-      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-      var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
-      var isInternal = (href) => {
-          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-      }
-      // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-      for (var i=0; i<links.length; i++) {
-        const link = links[i];
-        if (!isInternal(link.href)) {
-          // undo the damage that might have been done by quarto-nav.js in the case of
-          // links that we want to consider external
-          if (link.dataset.originalHref !== undefined) {
-            link.href = link.dataset.originalHref;
-          }
-          if (!link.classList.contains('no-external-icon')) {
-          }
-        }
-      }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
-    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-      const config = {
-        allowHTML: true,
-        maxWidth: 500,
-        delay: 100,
-        arrow: false,
-        appendTo: function(el) {
-            return el.parentElement;
-        },
-        interactive: true,
-        interactiveBorder: 10,
-        theme: 'light-border',
-        placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
-      };
-      if (contentFn) {
-        config.content = contentFn;
-      }
-      if (onTriggerFn) {
-        config.onTrigger = onTriggerFn;
-      }
-      if (onUntriggerFn) {
-        config.onUntrigger = onUntriggerFn;
-      }
-      window.tippy(el, config);
-    }
-    const findCites = (el) => {
-      const parentEl = el.parentElement;
-      if (parentEl) {
-        const cites = parentEl.dataset.cites;
-        if (cites) {
-          return {
-            el,
-            cites: cites.split(' ')
-          };
-        } else {
-          return findCites(el.parentElement)
-        }
-      } else {
-        return undefined;
-      }
-    };
-    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-    for (var i=0; i<bibliorefs.length; i++) {
-      const ref = bibliorefs[i];
-      const citeInfo = findCites(ref);
-      if (citeInfo) {
-        tippyHover(citeInfo.el, function() {
-          var popup = window.document.createElement('div');
-          citeInfo.cites.forEach(function(cite) {
-            var citeDiv = window.document.createElement('div');
-            citeDiv.classList.add('hanging-indent');
-            citeDiv.classList.add('csl-entry');
-            var biblioDiv = window.document.getElementById('ref-' + cite);
-            if (biblioDiv) {
-              citeDiv.innerHTML = biblioDiv.innerHTML;
-            }
-            popup.appendChild(citeDiv);
-          });
-          return popup.innerHTML;
-        });
-      }
-    }
-  });
-  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
+
 
 
     <footer><div class="pkgdown-footer-left">

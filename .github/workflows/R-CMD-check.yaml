@@ -47,8 +47,6 @@ jobs:
             brew install libomp
           fi
 
-      - uses: quarto-dev/quarto-actions/setup@v2
-
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: ${{ matrix.config.r }}

@@ -1,15 +1,23 @@
 ---
 title: "Getting Started with cbmR"
-format:
-  html:
+output:
+  rmarkdown::html_vignette:
     toc: true
-    minimal: true
-    fig-dpi: 110
 vignette: >
   %\VignetteIndexEntry{Getting Started with cbmR}
-  %\VignetteEngine{quarto::html}
+  %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  dpi = 110,
+  fig.width = 7,
+  fig.height = 4.5
+)
+```
 
 This vignette introduces the `MetabolicModel` class and core stoichiometric
 workflows in `cbmR` using the bundled *Escherichia coli* core model
