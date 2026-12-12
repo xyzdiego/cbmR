@@ -1,0 +1,1548 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" xmlns:fbc="http://www.sbml.org/sbml/level3/version1/fbc/version2" level="3" version="1" fbc:required="false">
+  <model id="cbmR_model" fbc:strict="true">
+    <listOfCompartments>
+      <compartment id="c" constant="true"/>
+      <compartment id="e" constant="true"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="M_13dpg_c" name="13dpg_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_2pg_c" name="2pg_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_3pg_c" name="3pg_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_6pgc_c" name="6pgc_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_6pgl_c" name="6pgl_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_ac_c" name="ac_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_ac_e" name="ac_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_acald_c" name="acald_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_acald_e" name="acald_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_accoa_c" name="accoa_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_acon_C_c" name="acon_C_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_actp_c" name="actp_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_adp_c" name="adp_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_akg_c" name="akg_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_akg_e" name="akg_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_amp_c" name="amp_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_atp_c" name="atp_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_cit_c" name="cit_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_co2_c" name="co2_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_co2_e" name="co2_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_coa_c" name="coa_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_dhap_c" name="dhap_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_e4p_c" name="e4p_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_etoh_c" name="etoh_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_etoh_e" name="etoh_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_f6p_c" name="f6p_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_fdp_c" name="fdp_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_for_c" name="for_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_for_e" name="for_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_fru_e" name="fru_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_fum_c" name="fum_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_fum_e" name="fum_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_g3p_c" name="g3p_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_g6p_c" name="g6p_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_glc__D_e" name="glc__D_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_gln__L_c" name="gln__L_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_gln__L_e" name="gln__L_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_glu__L_c" name="glu__L_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_glu__L_e" name="glu__L_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_glx_c" name="glx_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_h2o_c" name="h2o_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_h2o_e" name="h2o_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_h_c" name="h_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_h_e" name="h_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_icit_c" name="icit_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_lac__D_c" name="lac__D_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_lac__D_e" name="lac__D_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_mal__L_c" name="mal__L_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_mal__L_e" name="mal__L_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_nad_c" name="nad_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_nadh_c" name="nadh_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_nadp_c" name="nadp_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_nadph_c" name="nadph_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_nh4_c" name="nh4_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_nh4_e" name="nh4_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_o2_c" name="o2_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_o2_e" name="o2_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_oaa_c" name="oaa_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_pep_c" name="pep_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_pi_c" name="pi_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_pi_e" name="pi_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_pyr_c" name="pyr_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_pyr_e" name="pyr_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_q8_c" name="q8_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_q8h2_c" name="q8h2_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_r5p_c" name="r5p_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_ru5p__D_c" name="ru5p__D_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_s7p_c" name="s7p_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_succ_c" name="succ_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_succ_e" name="succ_e" compartment="e" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_succoa_c" name="succoa_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="M_xu5p__D_c" name="xu5p__D_c" compartment="c" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="cbm_bound_1" value="           -1000" constant="true" sboTerm="SBO:0000626"/>
+      <parameter id="cbm_bound_2" value="             -10" constant="true" sboTerm="SBO:0000626"/>
+      <parameter id="cbm_bound_3" value="               0" constant="true" sboTerm="SBO:0000626"/>
+      <parameter id="cbm_bound_4" value="            8.39" constant="true" sboTerm="SBO:0000626"/>
+      <parameter id="cbm_bound_5" value="            1000" constant="true" sboTerm="SBO:0000626"/>
+    </listOfParameters>
+    <fbc:listOfObjectives fbc:activeObjective="obj">
+      <fbc:objective fbc:id="obj" fbc:type="maximize">
+        <fbc:listOfFluxObjectives>
+          <fbc:fluxObjective fbc:reaction="R_Biomass_Ecoli_core" fbc:coefficient="               1"/>
+        </fbc:listOfFluxObjectives>
+      </fbc:objective>
+    </fbc:listOfObjectives>
+    <fbc:listOfGeneProducts>
+      <fbc:geneProduct fbc:id="G_b1241" fbc:label="b1241"/>
+      <fbc:geneProduct fbc:id="G_b0351" fbc:label="b0351"/>
+      <fbc:geneProduct fbc:id="G_s0001" fbc:label="s0001"/>
+      <fbc:geneProduct fbc:id="G_b3115" fbc:label="b3115"/>
+      <fbc:geneProduct fbc:id="G_b1849" fbc:label="b1849"/>
+      <fbc:geneProduct fbc:id="G_b2296" fbc:label="b2296"/>
+      <fbc:geneProduct fbc:id="G_b1276" fbc:label="b1276"/>
+      <fbc:geneProduct fbc:id="G_b0118" fbc:label="b0118"/>
+      <fbc:geneProduct fbc:id="G_b0474" fbc:label="b0474"/>
+      <fbc:geneProduct fbc:id="G_b0116" fbc:label="b0116"/>
+      <fbc:geneProduct fbc:id="G_b0726" fbc:label="b0726"/>
+      <fbc:geneProduct fbc:id="G_b0727" fbc:label="b0727"/>
+      <fbc:geneProduct fbc:id="G_b2587" fbc:label="b2587"/>
+      <fbc:geneProduct fbc:id="G_b0356" fbc:label="b0356"/>
+      <fbc:geneProduct fbc:id="G_b1478" fbc:label="b1478"/>
+      <fbc:geneProduct fbc:id="G_b3735" fbc:label="b3735"/>
+      <fbc:geneProduct fbc:id="G_b3733" fbc:label="b3733"/>
+      <fbc:geneProduct fbc:id="G_b3734" fbc:label="b3734"/>
+      <fbc:geneProduct fbc:id="G_b3732" fbc:label="b3732"/>
+      <fbc:geneProduct fbc:id="G_b3736" fbc:label="b3736"/>
+      <fbc:geneProduct fbc:id="G_b3738" fbc:label="b3738"/>
+      <fbc:geneProduct fbc:id="G_b3731" fbc:label="b3731"/>
+      <fbc:geneProduct fbc:id="G_b3737" fbc:label="b3737"/>
+      <fbc:geneProduct fbc:id="G_b3739" fbc:label="b3739"/>
+      <fbc:geneProduct fbc:id="G_b0720" fbc:label="b0720"/>
+      <fbc:geneProduct fbc:id="G_b0733" fbc:label="b0733"/>
+      <fbc:geneProduct fbc:id="G_b0979" fbc:label="b0979"/>
+      <fbc:geneProduct fbc:id="G_b0978" fbc:label="b0978"/>
+      <fbc:geneProduct fbc:id="G_b0734" fbc:label="b0734"/>
+      <fbc:geneProduct fbc:id="G_b2975" fbc:label="b2975"/>
+      <fbc:geneProduct fbc:id="G_b3603" fbc:label="b3603"/>
+      <fbc:geneProduct fbc:id="G_b2779" fbc:label="b2779"/>
+      <fbc:geneProduct fbc:id="G_b1773" fbc:label="b1773"/>
+      <fbc:geneProduct fbc:id="G_b2925" fbc:label="b2925"/>
+      <fbc:geneProduct fbc:id="G_b2097" fbc:label="b2097"/>
+      <fbc:geneProduct fbc:id="G_b4232" fbc:label="b4232"/>
+      <fbc:geneProduct fbc:id="G_b3925" fbc:label="b3925"/>
+      <fbc:geneProduct fbc:id="G_b0904" fbc:label="b0904"/>
+      <fbc:geneProduct fbc:id="G_b2492" fbc:label="b2492"/>
+      <fbc:geneProduct fbc:id="G_b4154" fbc:label="b4154"/>
+      <fbc:geneProduct fbc:id="G_b4152" fbc:label="b4152"/>
+      <fbc:geneProduct fbc:id="G_b4153" fbc:label="b4153"/>
+      <fbc:geneProduct fbc:id="G_b4151" fbc:label="b4151"/>
+      <fbc:geneProduct fbc:id="G_b1819" fbc:label="b1819"/>
+      <fbc:geneProduct fbc:id="G_b1817" fbc:label="b1817"/>
+      <fbc:geneProduct fbc:id="G_b2415" fbc:label="b2415"/>
+      <fbc:geneProduct fbc:id="G_b1818" fbc:label="b1818"/>
+      <fbc:geneProduct fbc:id="G_b2416" fbc:label="b2416"/>
+      <fbc:geneProduct fbc:id="G_b1611" fbc:label="b1611"/>
+      <fbc:geneProduct fbc:id="G_b4122" fbc:label="b4122"/>
+      <fbc:geneProduct fbc:id="G_b1612" fbc:label="b1612"/>
+      <fbc:geneProduct fbc:id="G_b3528" fbc:label="b3528"/>
+      <fbc:geneProduct fbc:id="G_b1852" fbc:label="b1852"/>
+      <fbc:geneProduct fbc:id="G_b1779" fbc:label="b1779"/>
+      <fbc:geneProduct fbc:id="G_b1621" fbc:label="b1621"/>
+      <fbc:geneProduct fbc:id="G_b1101" fbc:label="b1101"/>
+      <fbc:geneProduct fbc:id="G_b2417" fbc:label="b2417"/>
+      <fbc:geneProduct fbc:id="G_b3870" fbc:label="b3870"/>
+      <fbc:geneProduct fbc:id="G_b1297" fbc:label="b1297"/>
+      <fbc:geneProduct fbc:id="G_b0809" fbc:label="b0809"/>
+      <fbc:geneProduct fbc:id="G_b0810" fbc:label="b0810"/>
+      <fbc:geneProduct fbc:id="G_b0811" fbc:label="b0811"/>
+      <fbc:geneProduct fbc:id="G_b1761" fbc:label="b1761"/>
+      <fbc:geneProduct fbc:id="G_b1524" fbc:label="b1524"/>
+      <fbc:geneProduct fbc:id="G_b1812" fbc:label="b1812"/>
+      <fbc:geneProduct fbc:id="G_b0485" fbc:label="b0485"/>
+      <fbc:geneProduct fbc:id="G_b3213" fbc:label="b3213"/>
+      <fbc:geneProduct fbc:id="G_b3212" fbc:label="b3212"/>
+      <fbc:geneProduct fbc:id="G_b4077" fbc:label="b4077"/>
+      <fbc:geneProduct fbc:id="G_b2029" fbc:label="b2029"/>
+      <fbc:geneProduct fbc:id="G_b0875" fbc:label="b0875"/>
+      <fbc:geneProduct fbc:id="G_b1136" fbc:label="b1136"/>
+      <fbc:geneProduct fbc:id="G_b4015" fbc:label="b4015"/>
+      <fbc:geneProduct fbc:id="G_b2133" fbc:label="b2133"/>
+      <fbc:geneProduct fbc:id="G_b1380" fbc:label="b1380"/>
+      <fbc:geneProduct fbc:id="G_b4014" fbc:label="b4014"/>
+      <fbc:geneProduct fbc:id="G_b2976" fbc:label="b2976"/>
+      <fbc:geneProduct fbc:id="G_b3236" fbc:label="b3236"/>
+      <fbc:geneProduct fbc:id="G_b1479" fbc:label="b1479"/>
+      <fbc:geneProduct fbc:id="G_b2463" fbc:label="b2463"/>
+      <fbc:geneProduct fbc:id="G_b2286" fbc:label="b2286"/>
+      <fbc:geneProduct fbc:id="G_b2279" fbc:label="b2279"/>
+      <fbc:geneProduct fbc:id="G_b2276" fbc:label="b2276"/>
+      <fbc:geneProduct fbc:id="G_b2280" fbc:label="b2280"/>
+      <fbc:geneProduct fbc:id="G_b2288" fbc:label="b2288"/>
+      <fbc:geneProduct fbc:id="G_b2284" fbc:label="b2284"/>
+      <fbc:geneProduct fbc:id="G_b2287" fbc:label="b2287"/>
+      <fbc:geneProduct fbc:id="G_b2281" fbc:label="b2281"/>
+      <fbc:geneProduct fbc:id="G_b2277" fbc:label="b2277"/>
+      <fbc:geneProduct fbc:id="G_b2285" fbc:label="b2285"/>
+      <fbc:geneProduct fbc:id="G_b2282" fbc:label="b2282"/>
+      <fbc:geneProduct fbc:id="G_b2278" fbc:label="b2278"/>
+      <fbc:geneProduct fbc:id="G_b2283" fbc:label="b2283"/>
+      <fbc:geneProduct fbc:id="G_b3962" fbc:label="b3962"/>
+      <fbc:geneProduct fbc:id="G_b1602" fbc:label="b1602"/>
+      <fbc:geneProduct fbc:id="G_b1603" fbc:label="b1603"/>
+      <fbc:geneProduct fbc:id="G_b0451" fbc:label="b0451"/>
+      <fbc:geneProduct fbc:id="G_b0114" fbc:label="b0114"/>
+      <fbc:geneProduct fbc:id="G_b0115" fbc:label="b0115"/>
+      <fbc:geneProduct fbc:id="G_b3916" fbc:label="b3916"/>
+      <fbc:geneProduct fbc:id="G_b1723" fbc:label="b1723"/>
+      <fbc:geneProduct fbc:id="G_b0902" fbc:label="b0902"/>
+      <fbc:geneProduct fbc:id="G_b0903" fbc:label="b0903"/>
+      <fbc:geneProduct fbc:id="G_b2579" fbc:label="b2579"/>
+      <fbc:geneProduct fbc:id="G_b3114" fbc:label="b3114"/>
+      <fbc:geneProduct fbc:id="G_b3952" fbc:label="b3952"/>
+      <fbc:geneProduct fbc:id="G_b3951" fbc:label="b3951"/>
+      <fbc:geneProduct fbc:id="G_b4025" fbc:label="b4025"/>
+      <fbc:geneProduct fbc:id="G_b2926" fbc:label="b2926"/>
+      <fbc:geneProduct fbc:id="G_b0767" fbc:label="b0767"/>
+      <fbc:geneProduct fbc:id="G_b0755" fbc:label="b0755"/>
+      <fbc:geneProduct fbc:id="G_b3612" fbc:label="b3612"/>
+      <fbc:geneProduct fbc:id="G_b4395" fbc:label="b4395"/>
+      <fbc:geneProduct fbc:id="G_b3493" fbc:label="b3493"/>
+      <fbc:geneProduct fbc:id="G_b2987" fbc:label="b2987"/>
+      <fbc:geneProduct fbc:id="G_b3956" fbc:label="b3956"/>
+      <fbc:geneProduct fbc:id="G_b3403" fbc:label="b3403"/>
+      <fbc:geneProduct fbc:id="G_b1702" fbc:label="b1702"/>
+      <fbc:geneProduct fbc:id="G_b2297" fbc:label="b2297"/>
+      <fbc:geneProduct fbc:id="G_b2458" fbc:label="b2458"/>
+      <fbc:geneProduct fbc:id="G_b1676" fbc:label="b1676"/>
+      <fbc:geneProduct fbc:id="G_b1854" fbc:label="b1854"/>
+      <fbc:geneProduct fbc:id="G_b4301" fbc:label="b4301"/>
+      <fbc:geneProduct fbc:id="G_b3386" fbc:label="b3386"/>
+      <fbc:geneProduct fbc:id="G_b2914" fbc:label="b2914"/>
+      <fbc:geneProduct fbc:id="G_b4090" fbc:label="b4090"/>
+      <fbc:geneProduct fbc:id="G_b0722" fbc:label="b0722"/>
+      <fbc:geneProduct fbc:id="G_b0724" fbc:label="b0724"/>
+      <fbc:geneProduct fbc:id="G_b0721" fbc:label="b0721"/>
+      <fbc:geneProduct fbc:id="G_b0723" fbc:label="b0723"/>
+      <fbc:geneProduct fbc:id="G_b0728" fbc:label="b0728"/>
+      <fbc:geneProduct fbc:id="G_b0729" fbc:label="b0729"/>
+      <fbc:geneProduct fbc:id="G_b2464" fbc:label="b2464"/>
+      <fbc:geneProduct fbc:id="G_b0008" fbc:label="b0008"/>
+      <fbc:geneProduct fbc:id="G_b2935" fbc:label="b2935"/>
+      <fbc:geneProduct fbc:id="G_b2465" fbc:label="b2465"/>
+      <fbc:geneProduct fbc:id="G_b3919" fbc:label="b3919"/>
+    </fbc:listOfGeneProducts>
+    <listOfReactions>
+      <reaction id="R_ACALD" name="ACALD" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_acald_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_coa_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nad_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_accoa_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadh_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b0351"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1241"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_ACALDt" name="ACALDt" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_acald_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_acald_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_s0001"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_ACKr" name="ACKr" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_ac_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_atp_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_actp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_adp_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b2296"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b3115"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1849"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_ACONTa" name="ACONTa" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_cit_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_acon_C_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b0118"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1276"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_ACONTb" name="ACONTb" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_acon_C_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_icit_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b0118"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1276"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_ACt2r" name="ACt2r" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_ac_e" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_ac_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+      </reaction>
+      <reaction id="R_ADK1" name="ADK1" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_amp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_atp_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_adp_c" stoichiometry="               2" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b0474"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_AKGDH" name="AKGDH" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_akg_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_coa_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nad_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_co2_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadh_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_succoa_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:and>
+            <fbc:geneProductRef fbc:geneProduct="G_b0726"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b0116"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b0727"/>
+          </fbc:and>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_AKGt2r" name="AKGt2r" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_akg_e" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_akg_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b2587"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_ALCD2x" name="ALCD2x" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_etoh_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nad_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_acald_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadh_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b1478"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b0356"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1241"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_ATPM" name="ATPM" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_4" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_atp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_adp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pi_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+      </reaction>
+      <reaction id="R_ATPS4r" name="ATPS4r" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_adp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_e" stoichiometry="               4" constant="true"/>
+          <speciesReference species="M_pi_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_atp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               3" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:and>
+              <fbc:geneProductRef fbc:geneProduct="G_b3738"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3736"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3737"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3735"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3733"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3731"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3732"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3734"/>
+            </fbc:and>
+            <fbc:and>
+              <fbc:geneProductRef fbc:geneProduct="G_b3734"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3732"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3731"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3733"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3735"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3737"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3736"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3738"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3739"/>
+            </fbc:and>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_Biomass_Ecoli_core" name="Biomass_Ecoli_core" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_3pg_c" stoichiometry="           1.496" constant="true"/>
+          <speciesReference species="M_accoa_c" stoichiometry="          3.7478" constant="true"/>
+          <speciesReference species="M_atp_c" stoichiometry="           59.81" constant="true"/>
+          <speciesReference species="M_e4p_c" stoichiometry="           0.361" constant="true"/>
+          <speciesReference species="M_f6p_c" stoichiometry="          0.0709" constant="true"/>
+          <speciesReference species="M_g3p_c" stoichiometry="           0.129" constant="true"/>
+          <speciesReference species="M_g6p_c" stoichiometry="           0.205" constant="true"/>
+          <speciesReference species="M_gln__L_c" stoichiometry="          0.2557" constant="true"/>
+          <speciesReference species="M_glu__L_c" stoichiometry="          4.9414" constant="true"/>
+          <speciesReference species="M_h2o_c" stoichiometry="           59.81" constant="true"/>
+          <speciesReference species="M_nad_c" stoichiometry="           3.547" constant="true"/>
+          <speciesReference species="M_nadph_c" stoichiometry="         13.0279" constant="true"/>
+          <speciesReference species="M_oaa_c" stoichiometry="          1.7867" constant="true"/>
+          <speciesReference species="M_pep_c" stoichiometry="          0.5191" constant="true"/>
+          <speciesReference species="M_pyr_c" stoichiometry="          2.8328" constant="true"/>
+          <speciesReference species="M_r5p_c" stoichiometry="          0.8977" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_adp_c" stoichiometry="           59.81" constant="true"/>
+          <speciesReference species="M_akg_c" stoichiometry="          4.1182" constant="true"/>
+          <speciesReference species="M_coa_c" stoichiometry="          3.7478" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="           59.81" constant="true"/>
+          <speciesReference species="M_nadh_c" stoichiometry="           3.547" constant="true"/>
+          <speciesReference species="M_nadp_c" stoichiometry="         13.0279" constant="true"/>
+          <speciesReference species="M_pi_c" stoichiometry="           59.81" constant="true"/>
+        </listOfProducts>
+      </reaction>
+      <reaction id="R_CO2t" name="CO2t" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_co2_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_co2_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_s0001"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_CS" name="CS" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_accoa_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_oaa_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_cit_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_coa_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b0720"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_CYTBD" name="CYTBD" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_h_c" stoichiometry="               2" constant="true"/>
+          <speciesReference species="M_o2_c" stoichiometry="             0.5" constant="true"/>
+          <speciesReference species="M_q8h2_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_e" stoichiometry="               2" constant="true"/>
+          <speciesReference species="M_q8_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:and>
+              <fbc:geneProductRef fbc:geneProduct="G_b0978"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b0979"/>
+            </fbc:and>
+            <fbc:and>
+              <fbc:geneProductRef fbc:geneProduct="G_b0733"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b0734"/>
+            </fbc:and>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_D_LACt2" name="D_LACt2" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_h_e" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_lac__D_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_lac__D_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b2975"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b3603"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_ENO" name="ENO" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_2pg_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pep_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b2779"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_ETOHt2r" name="ETOHt2r" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_etoh_e" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_etoh_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+      </reaction>
+      <reaction id="R_EX_ac_e" name="EX_ac_e" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_ac_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_acald_e" name="EX_acald_e" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_acald_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_akg_e" name="EX_akg_e" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_akg_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_co2_e" name="EX_co2_e" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_co2_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_etoh_e" name="EX_etoh_e" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_etoh_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_for_e" name="EX_for_e" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_for_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_fru_e" name="EX_fru_e" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_fru_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_fum_e" name="EX_fum_e" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_fum_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_glc__D_e" name="EX_glc__D_e" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_2" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_glc__D_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_gln__L_e" name="EX_gln__L_e" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_gln__L_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_glu__L_e" name="EX_glu__L_e" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_glu__L_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_h_e" name="EX_h_e" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_h_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_h2o_e" name="EX_h2o_e" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_h2o_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_lac__D_e" name="EX_lac__D_e" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_lac__D_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_mal__L_e" name="EX_mal__L_e" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_mal__L_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_nh4_e" name="EX_nh4_e" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_nh4_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_o2_e" name="EX_o2_e" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_o2_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_pi_e" name="EX_pi_e" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_pi_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_pyr_e" name="EX_pyr_e" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_pyr_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_EX_succ_e" name="EX_succ_e" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_succ_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+      </reaction>
+      <reaction id="R_FBA" name="FBA" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_fdp_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_dhap_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_g3p_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b1773"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2097"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2925"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_FBP" name="FBP" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_fdp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_f6p_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pi_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b3925"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b4232"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_FORt2" name="FORt2" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_for_e" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_for_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b0904"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2492"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_FORti" name="FORti" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_for_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_for_e" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b0904"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2492"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_FRD7" name="FRD7" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_fum_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_q8h2_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_q8_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_succ_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:and>
+            <fbc:geneProductRef fbc:geneProduct="G_b4153"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b4151"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b4152"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b4154"/>
+          </fbc:and>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_FRUpts2" name="FRUpts2" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_fru_e" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pep_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_f6p_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pyr_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:and>
+            <fbc:geneProductRef fbc:geneProduct="G_b2415"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1818"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1817"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1819"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2416"/>
+          </fbc:and>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_FUM" name="FUM" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_fum_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_mal__L_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b4122"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1612"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1611"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_FUMt2_2" name="FUMt2_2" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_fum_e" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_e" stoichiometry="               2" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_fum_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               2" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b3528"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_G6PDH2r" name="G6PDH2r" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_g6p_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadp_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_6pgl_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadph_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b1852"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_GAPD" name="GAPD" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_g3p_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nad_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pi_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_13dpg_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadh_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b1779"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_GLCpts" name="GLCpts" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_glc__D_e" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pep_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_g6p_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pyr_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:and>
+              <fbc:geneProductRef fbc:geneProduct="G_b2415"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b1818"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b1817"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b1819"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b2416"/>
+            </fbc:and>
+            <fbc:and>
+              <fbc:geneProductRef fbc:geneProduct="G_b2415"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b2417"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b1101"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b2416"/>
+            </fbc:and>
+            <fbc:and>
+              <fbc:geneProductRef fbc:geneProduct="G_b2415"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b2417"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b1621"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b2416"/>
+            </fbc:and>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_GLNS" name="GLNS" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_atp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_glu__L_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nh4_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_adp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_gln__L_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pi_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b3870"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1297"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_GLNabc" name="GLNabc" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_atp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_gln__L_e" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_adp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_gln__L_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pi_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:and>
+            <fbc:geneProductRef fbc:geneProduct="G_b0810"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b0811"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b0809"/>
+          </fbc:and>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_GLUDy" name="GLUDy" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_glu__L_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadp_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_akg_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadph_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nh4_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b1761"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_GLUN" name="GLUN" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_gln__L_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_glu__L_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nh4_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b0485"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1812"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1524"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_GLUSy" name="GLUSy" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_akg_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_gln__L_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadph_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_glu__L_c" stoichiometry="               2" constant="true"/>
+          <speciesReference species="M_nadp_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:and>
+            <fbc:geneProductRef fbc:geneProduct="G_b3212"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b3213"/>
+          </fbc:and>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_GLUt2r" name="GLUt2r" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_glu__L_e" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_glu__L_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b4077"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_GND" name="GND" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_6pgc_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadp_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_co2_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadph_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_ru5p__D_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b2029"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_H2Ot" name="H2Ot" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_h2o_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b0875"/>
+            <fbc:geneProductRef fbc:geneProduct="G_s0001"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_ICDHyr" name="ICDHyr" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_icit_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadp_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_akg_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_co2_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadph_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b1136"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_ICL" name="ICL" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_icit_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_glx_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_succ_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b4015"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_LDH_D" name="LDH_D" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_lac__D_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nad_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadh_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pyr_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b2133"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1380"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_MALS" name="MALS" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_accoa_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_glx_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_coa_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_mal__L_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b4014"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2976"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_MALt2_2" name="MALt2_2" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_h_e" stoichiometry="               2" constant="true"/>
+          <speciesReference species="M_mal__L_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_h_c" stoichiometry="               2" constant="true"/>
+          <speciesReference species="M_mal__L_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b3528"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_MDH" name="MDH" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_mal__L_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nad_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadh_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_oaa_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b3236"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_ME1" name="ME1" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_mal__L_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nad_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_co2_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadh_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pyr_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b1479"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_ME2" name="ME2" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_mal__L_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadp_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_co2_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadph_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pyr_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b2463"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_NADH16" name="NADH16" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_h_c" stoichiometry="               4" constant="true"/>
+          <speciesReference species="M_nadh_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_q8_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_h_e" stoichiometry="               3" constant="true"/>
+          <speciesReference species="M_nad_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_q8h2_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:and>
+            <fbc:geneProductRef fbc:geneProduct="G_b2287"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2285"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2283"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2281"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2279"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2277"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2276"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2278"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2280"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2282"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2284"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2286"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2288"/>
+          </fbc:and>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_NADTRHD" name="NADTRHD" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_nad_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadph_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_nadh_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadp_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b3962"/>
+            <fbc:and>
+              <fbc:geneProductRef fbc:geneProduct="G_b1602"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b1603"/>
+            </fbc:and>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_NH4t" name="NH4t" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_nh4_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_nh4_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_s0001"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b0451"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_O2t" name="O2t" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_o2_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_o2_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_s0001"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_PDH" name="PDH" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_coa_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nad_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pyr_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_accoa_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_co2_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadh_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:and>
+            <fbc:geneProductRef fbc:geneProduct="G_b0115"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b0114"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b0116"/>
+          </fbc:and>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_PFK" name="PFK" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_atp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_f6p_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_adp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_fdp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b3916"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1723"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_PFL" name="PFL" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_coa_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pyr_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_accoa_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_for_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:and>
+              <fbc:geneProductRef fbc:geneProduct="G_b0902"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3114"/>
+            </fbc:and>
+            <fbc:and>
+              <fbc:geneProductRef fbc:geneProduct="G_b0903"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b0902"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b2579"/>
+            </fbc:and>
+            <fbc:and>
+              <fbc:geneProductRef fbc:geneProduct="G_b0902"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b0903"/>
+            </fbc:and>
+            <fbc:and>
+              <fbc:geneProductRef fbc:geneProduct="G_b3951"/>
+              <fbc:geneProductRef fbc:geneProduct="G_b3952"/>
+            </fbc:and>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_PGI" name="PGI" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_g6p_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_f6p_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b4025"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_PGK" name="PGK" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_3pg_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_atp_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_13dpg_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_adp_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b2926"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_PGL" name="PGL" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_6pgl_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_6pgc_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b0767"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_PGM" name="PGM" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_2pg_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_3pg_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b4395"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b3612"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b0755"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_PIt2r" name="PIt2r" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_h_e" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pi_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pi_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b2987"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b3493"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_PPC" name="PPC" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_co2_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pep_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_oaa_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pi_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b3956"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_PPCK" name="PPCK" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_atp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_oaa_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_adp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_co2_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pep_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b3403"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_PPS" name="PPS" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_atp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h2o_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pyr_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_amp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               2" constant="true"/>
+          <speciesReference species="M_pep_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pi_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b1702"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_PTAr" name="PTAr" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_accoa_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pi_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_actp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_coa_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b2297"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2458"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_PYK" name="PYK" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_adp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pep_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_atp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pyr_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b1854"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1676"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_PYRt2" name="PYRt2" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_h_e" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pyr_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pyr_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+      </reaction>
+      <reaction id="R_RPE" name="RPE" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_ru5p__D_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_xu5p__D_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b3386"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b4301"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_RPI" name="RPI" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_r5p_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_ru5p__D_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b2914"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b4090"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_SUCCt2_2" name="SUCCt2_2" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_h_e" stoichiometry="               2" constant="true"/>
+          <speciesReference species="M_succ_e" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_h_c" stoichiometry="               2" constant="true"/>
+          <speciesReference species="M_succ_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b3528"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_SUCCt3" name="SUCCt3" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_h_e" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_succ_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_h_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_succ_e" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+      </reaction>
+      <reaction id="R_SUCDi" name="SUCDi" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_q8_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_succ_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_fum_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_q8h2_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:and>
+            <fbc:geneProductRef fbc:geneProduct="G_b0723"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b0721"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b0722"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b0724"/>
+          </fbc:and>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_SUCOAS" name="SUCOAS" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_atp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_coa_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_succ_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_adp_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_pi_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_succoa_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:and>
+            <fbc:geneProductRef fbc:geneProduct="G_b0728"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b0729"/>
+          </fbc:and>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_TALA" name="TALA" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_g3p_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_s7p_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_e4p_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_f6p_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b2464"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b0008"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_THD2" name="THD2" reversible="false" fast="false" fbc:lowerFluxBound="cbm_bound_3" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_h_e" stoichiometry="               2" constant="true"/>
+          <speciesReference species="M_nadh_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadp_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_h_c" stoichiometry="               2" constant="true"/>
+          <speciesReference species="M_nad_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_nadph_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:and>
+            <fbc:geneProductRef fbc:geneProduct="G_b1602"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b1603"/>
+          </fbc:and>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_TKT1" name="TKT1" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_r5p_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_xu5p__D_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_g3p_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_s7p_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b2935"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2465"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_TKT2" name="TKT2" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_e4p_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_xu5p__D_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_f6p_c" stoichiometry="               1" constant="true"/>
+          <speciesReference species="M_g3p_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:or>
+            <fbc:geneProductRef fbc:geneProduct="G_b2935"/>
+            <fbc:geneProductRef fbc:geneProduct="G_b2465"/>
+          </fbc:or>
+        </fbc:geneProductAssociation>
+      </reaction>
+      <reaction id="R_TPI" name="TPI" reversible="true" fast="false" fbc:lowerFluxBound="cbm_bound_1" fbc:upperFluxBound="cbm_bound_5">
+        <listOfReactants>
+          <speciesReference species="M_dhap_c" stoichiometry="               1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="M_g3p_c" stoichiometry="               1" constant="true"/>
+        </listOfProducts>
+        <fbc:geneProductAssociation>
+          <fbc:geneProductRef fbc:geneProduct="G_b3919"/>
+        </fbc:geneProductAssociation>
+      </reaction>
+    </listOfReactions>
+  </model>
+</sbml>

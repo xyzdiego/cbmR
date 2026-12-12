@@ -1,0 +1,20 @@
+[workspace]
+authors = ["Diego Benitez <dabenitezd@unal.edu.co>"]
+channels = ["conda-forge"]
+name = "cbmr-dev"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+oracle = "python3 inst/scripts/generate_oracle.py"
+checks = "./inst/scripts/run_dev_checks.sh --full"
+stress = "Rscript --vanilla inst/scripts/stress_test_genome_scale.R"
+
+[dependencies]
+python = ">=3.11,<3.13"
+scipy = ">=1.13"
+cobra = ">=0.29"
+highspy = ">=1.8"
+osqp = ">=0.6"
+valgrind = ">=3.22"
+elfutils = ">=0.190"

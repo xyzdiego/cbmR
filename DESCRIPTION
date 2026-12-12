@@ -1,0 +1,49 @@
+Package: cbmR
+Title: High-Performance Constraint-Based Metabolic Modeling
+Version: 0.1.0
+Authors@R: 
+    c(person("Diego", "Benitez", email = "dabenitezd@unal.edu.co",
+             role = c("aut", "cre")),
+      person("ERGO-Code", role = "cph",
+             comment = "Bundled HiGHS solver sources"))
+Description: High-performance constraint-based metabolic modeling in R built on
+    'R6' sparse models, a C++17 numerical core, 'OpenMP' parallelism, and the
+    'HiGHS' linear, quadratic, and mixed-integer solver. Implements 'FBA',
+    'pFBA', 'FVA', loopless 'FBA'/'FVA' ('CycleFreeFlux'), phenotypic
+    production envelopes, 2D phase planes ('PhPP'), robustness analysis,
+    'dFBA', enzyme-constrained 'sMOMENT', 'MOMA', 'ROOM', 'OptKnock',
+    'OptForce', 'MCS', 'E-Flux', 'GIMME', 'iMAT', 'tINIT', 'TMFA', and 'ACHRS'
+    flux sampling, along with synthetic lethality screening, minimal media
+    optimization, topological diagnostics, metabolic network proximity, and model
+    interoperability for 'JSON', 'SBML', 'MAT', and 'MTX' formats.
+License: MIT + file LICENSE
+URL: https://github.com/xyzdiego/cbmR, https://xyzdiego.github.io/cbmR/
+BugReports: https://github.com/xyzdiego/cbmR/issues
+Encoding: UTF-8
+SystemRequirements: C++17, CMake
+Imports: 
+    Rcpp,
+    R6,
+    Matrix,
+    jsonlite,
+    xml2,
+    methods,
+    stats,
+    tools,
+    utils
+LinkingTo: 
+    Rcpp,
+    RcppEigen
+Suggests: 
+    testthat (>= 3.0.0),
+    deSolve,
+    bench,
+    ggplot2 (>= 3.4.0),
+    igraph,
+    tibble,
+    R.matlab,
+    quarto,
+    knitr
+VignetteBuilder: quarto
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1

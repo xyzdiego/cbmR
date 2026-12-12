@@ -1,0 +1,182 @@
+#!/bin/sh
+# POSIX configure script for HiGHS (system library or bundled static build)
+
+set -e
+
+HIGHS_CFLAGS=""
+HIGHS_LIBS=""
+FORCE_BUNDLED="${HIGHS_FORCE_BUNDLED:-0}"
+
+# 1. Detect system HiGHS unless bundled compilation is forced
+if [ "${FORCE_BUNDLED}" != "1" ]; then
+  if [ -n "${HIGHS_INC:-}" ]; then
+    HIGHS_CFLAGS="-I${HIGHS_INC}"
+    if [ -n "${HIGHS_LIB:-}" ]; then
+      if [ -f "${HIGHS_LIB}/libhighs_extras.a" ]; then
+        HIGHS_LIBS="-L${HIGHS_LIB} -lhighs -lhighs_extras -lpthread"
+      else
+        HIGHS_LIBS="-L${HIGHS_LIB} -lhighs"
+      fi
+    else
+      HIGHS_LIBS="-lhighs"
+    fi
+  fi
+
+  if [ -z "${HIGHS_CFLAGS}" ] && command -v pkg-config >/dev/null 2>&1; then
+    if pkg-config --exists highs 2>/dev/null; then
+      HIGHS_CFLAGS=$(pkg-config --cflags highs)
+      HIGHS_LIBS=$(pkg-config --libs highs)
+    fi
+  fi
+
+  if [ -z "${HIGHS_CFLAGS}" ]; then
+    for inc_dir in \
+      /usr/include/highs \
+      /usr/local/include/highs \
+      /opt/homebrew/include/highs
+    do
+      if [ -f "${inc_dir}/Highs.h" ]; then
+        HIGHS_CFLAGS="-I${inc_dir}"
+        prefix_dir=$(dirname "$(dirname "${inc_dir}")")
+        if [ -d "${prefix_dir}/lib64" ]; then
+          HIGHS_LIBS="-L${prefix_dir}/lib64 -lhighs"
+        elif [ -d "${prefix_dir}/lib" ]; then
+          HIGHS_LIBS="-L${prefix_dir}/lib -lhighs"
+        else
+          HIGHS_LIBS="-lhighs"
+        fi
+        break
+      fi
+    done
+  fi
+
+  if [ -z "${HIGHS_CFLAGS}" ] && [ -n "${CPLUS_INCLUDE_PATH:-}" ]; then
+    old_ifs=${IFS}
+    IFS=":"
+    for inc_dir in ${CPLUS_INCLUDE_PATH}; do
+      if [ -f "${inc_dir}/Highs.h" ]; then
+        HIGHS_CFLAGS="-I${inc_dir}"
+        HIGHS_LIBS="-lhighs"
+        break
+      fi
+    done
+    IFS=${old_ifs}
+  fi
+fi
+
+# 2. Offline static build from bundled src/highs_src.tar.gz using CMake
+if [ -z "${HIGHS_LIBS}" ]; then
+  if [ ! -f "src/highs_src.tar.gz" ]; then
+    echo "ERROR: System HiGHS not found and src/highs_src.tar.gz is missing." >&2
+    exit 1
+  fi
+
+  CMAKE_BIN=""
+  if command -v cmake >/dev/null 2>&1; then
+    CMAKE_BIN=$(command -v cmake)
+  else
+    for cand in \
+      /Applications/CMake.app/Contents/bin/cmake \
+      /opt/homebrew/bin/cmake \
+      /usr/local/bin/cmake
+    do
+      if [ -x "${cand}" ]; then
+        CMAKE_BIN="${cand}"
+        break
+      fi
+    done
+  fi
+
+  if [ -z "${CMAKE_BIN}" ]; then
+    echo "ERROR: CMake is required to build bundled HiGHS." >&2
+    exit 1
+  fi
+
+  echo "Building bundled HiGHS (offline static library)..."
+  rm -rf src/highs_build src/highs_install
+  mkdir -p src/highs_build src/highs_install
+  tar -xzf src/highs_src.tar.gz -C src/highs_build
+
+  CMAKE_CC_ARG=""
+  CMAKE_CXX_ARG=""
+  if [ -n "${R_HOME:-}" ] && [ -x "${R_HOME}/bin/R" ]; then
+    R_CC=$("${R_HOME}/bin/R" CMD config CC 2>/dev/null | awk '{print $1}')
+    R_CXX=$("${R_HOME}/bin/R" CMD config CXX17 2>/dev/null | awk '{print $1}')
+    if [ -z "${R_CXX}" ]; then
+      R_CXX=$("${R_HOME}/bin/R" CMD config CXX 2>/dev/null | awk '{print $1}')
+    fi
+    if [ -n "${R_CC}" ] && [ "${R_CC}" != "ccache" ] && \
+       command -v "${R_CC}" >/dev/null 2>&1; then
+      CMAKE_CC_ARG="-DCMAKE_C_COMPILER=${R_CC}"
+    fi
+    if [ -n "${R_CXX}" ] && [ "${R_CXX}" != "ccache" ] && \
+       command -v "${R_CXX}" >/dev/null 2>&1; then
+      CMAKE_CXX_ARG="-DCMAKE_CXX_COMPILER=${R_CXX}"
+    fi
+  fi
+
+  "${CMAKE_BIN}" \
+    -S "$PWD/src/highs_build/highs" \
+    -B "$PWD/src/highs_build/build" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CXX_STANDARD=17 \
+    -DBUILD_SHARED_LIBS=OFF \
+    -DBUILD_TESTING=OFF \
+    -DALL_TESTS=OFF \
+    -DBUILD_EXAMPLES=OFF \
+    -DBUILD_CXX_EXE=OFF \
+    -DBUILD_SHARED_EXTRAS_LIB=OFF \
+    -DFAST_BUILD=ON \
+    -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+    -DZLIB=OFF \
+    -DFORTRAN=OFF \
+    -DCSHARP=OFF \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_INSTALL_PREFIX="$PWD/src/highs_install" \
+    ${CMAKE_CC_ARG} ${CMAKE_CXX_ARG}
+
+  "${CMAKE_BIN}" --build "$PWD/src/highs_build/build" --config Release -j 2
+  "${CMAKE_BIN}" --install "$PWD/src/highs_build/build" --config Release
+  rm -rf src/highs_build src/highs_install/share
+
+  HIGHS_CFLAGS="-I./highs_install/include/highs -I./highs_install/include"
+  if [ -f "src/highs_install/lib/libhighs_extras.a" ]; then
+    HIGHS_LIBS="./highs_install/lib/libhighs.a ./highs_install/lib/libhighs_extras.a -lpthread"
+  else
+    HIGHS_LIBS="./highs_install/lib/libhighs.a -lpthread"
+  fi
+fi
+
+# 3. Configure OpenMP (with Homebrew libomp fallback on macOS)
+OMP_CXXFLAGS=""
+OMP_LIBS=""
+R_OMP=""
+if [ -n "${R_HOME:-}" ] && [ -x "${R_HOME}/bin/R" ]; then
+  R_OMP=$("${R_HOME}/bin/R" CMD config SHLIB_OPENMP_CXXFLAGS \
+    2>/dev/null || true)
+fi
+
+if [ -n "${R_OMP}" ]; then
+  OMP_CXXFLAGS='$(SHLIB_OPENMP_CXXFLAGS)'
+  OMP_LIBS='$(SHLIB_OPENMP_CXXFLAGS)'
+elif [ "$(uname -s)" = "Darwin" ]; then
+  for omp_dir in /opt/homebrew/opt/libomp /usr/local/opt/libomp; do
+    if [ -f "${omp_dir}/include/omp.h" ] && [ -d "${omp_dir}/lib" ]; then
+      OMP_CXXFLAGS="-Xpreprocessor -fopenmp -I${omp_dir}/include"
+      OMP_LIBS="-L${omp_dir}/lib -lomp"
+      break
+    fi
+  done
+fi
+
+echo "HiGHS configuration:"
+echo "  HIGHS_CFLAGS = ${HIGHS_CFLAGS}"
+echo "  HIGHS_LIBS   = ${HIGHS_LIBS}"
+echo "  OMP_CXXFLAGS = ${OMP_CXXFLAGS}"
+
+sed \
+  -e "s|@HIGHS_CFLAGS@|${HIGHS_CFLAGS}|g" \
+  -e "s|@HIGHS_LIBS@|${HIGHS_LIBS}|g" \
+  -e "s|@OMP_CXXFLAGS@|${OMP_CXXFLAGS}|g" \
+  -e "s|@OMP_LIBS@|${OMP_LIBS}|g" \
+  src/Makevars.in > src/Makevars

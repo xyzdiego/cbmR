@@ -1,0 +1,122 @@
+#!/bin/sh
+# POSIX configure script for HiGHS on Windows (Rtools / Win-Builder)
+
+set -e
+
+HIGHS_CFLAGS=""
+HIGHS_LIBS=""
+FORCE_BUNDLED="${HIGHS_FORCE_BUNDLED:-0}"
+
+# 1. Use pre-installed HiGHS if HIGHS_INC/HIGHS_LIB or R_TOOLS_SOFT provides it
+if [ "${FORCE_BUNDLED}" != "1" ]; then
+  if [ -n "${HIGHS_INC:-}" ] && [ -f "${HIGHS_INC}/Highs.h" ]; then
+    HIGHS_CFLAGS="-I\"${HIGHS_INC}\""
+    if [ -n "${HIGHS_LIB:-}" ]; then
+      if [ -f "${HIGHS_LIB}/libhighs_extras.a" ]; then
+        HIGHS_LIBS="-L\"${HIGHS_LIB}\" -lhighs -lhighs_extras -lpthread"
+      else
+        HIGHS_LIBS="-L\"${HIGHS_LIB}\" -lhighs"
+      fi
+    else
+      HIGHS_LIBS="-lhighs"
+    fi
+  elif [ -n "${R_TOOLS_SOFT:-}" ] && \
+       [ -f "${R_TOOLS_SOFT}/include/highs/Highs.h" ]; then
+    HIGHS_CFLAGS="-I\"${R_TOOLS_SOFT}/include/highs\""
+    if [ -f "${R_TOOLS_SOFT}/lib/libhighs_extras.a" ]; then
+      HIGHS_LIBS="-L\"${R_TOOLS_SOFT}/lib\" -lhighs -lhighs_extras -lpthread"
+    else
+      HIGHS_LIBS="-L\"${R_TOOLS_SOFT}/lib\" -lhighs"
+    fi
+  fi
+fi
+
+# 2. Build static libhighs.a offline from bundled src/highs_src.tar.gz
+if [ -z "${HIGHS_LIBS}" ]; then
+  if [ ! -f "src/highs_src.tar.gz" ]; then
+    echo "ERROR: System HiGHS not found and src/highs_src.tar.gz is missing." >&2
+    exit 1
+  fi
+
+  CMAKE_BIN=""
+  if command -v cmake >/dev/null 2>&1; then
+    CMAKE_BIN=$(command -v cmake)
+  elif [ -x "/c/Program Files/CMake/bin/cmake.exe" ]; then
+    CMAKE_BIN="/c/Program Files/CMake/bin/cmake.exe"
+  fi
+
+  if [ -z "${CMAKE_BIN}" ]; then
+    echo "ERROR: CMake is required to build bundled HiGHS on Windows." >&2
+    exit 1
+  fi
+
+  if command -v cygpath >/dev/null 2>&1; then
+    PKG_DIR=$(cygpath -m "$PWD")
+  else
+    PKG_DIR=$(pwd -W 2>/dev/null || pwd)
+  fi
+
+  echo "Building bundled HiGHS on Windows (MinGW Makefiles)..."
+  rm -rf src/highs_build src/highs_install
+  mkdir -p src/highs_build src/highs_install
+  tar -xzf src/highs_src.tar.gz -C src/highs_build
+
+  MAKE_ARG=""
+  if command -v mingw32-make >/dev/null 2>&1; then
+    MAKE_BIN=$(command -v mingw32-make)
+  elif command -v make >/dev/null 2>&1; then
+    MAKE_BIN=$(command -v make)
+  else
+    MAKE_BIN=""
+  fi
+  if [ -n "${MAKE_BIN}" ]; then
+    if command -v cygpath >/dev/null 2>&1; then
+      MAKE_BIN=$(cygpath -m "${MAKE_BIN}")
+    fi
+    MAKE_ARG="-DCMAKE_MAKE_PROGRAM=${MAKE_BIN}"
+  fi
+
+  "${CMAKE_BIN}" -G "MinGW Makefiles" \
+    -S "${PKG_DIR}/src/highs_build/highs" \
+    -B "${PKG_DIR}/src/highs_build/build" \
+    -DCMAKE_SH="CMAKE_SH-NOTFOUND" \
+    -DCMAKE_C_COMPILER=gcc \
+    -DCMAKE_CXX_COMPILER=g++ \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CXX_STANDARD=17 \
+    -DBUILD_SHARED_LIBS=OFF \
+    -DBUILD_TESTING=OFF \
+    -DALL_TESTS=OFF \
+    -DBUILD_EXAMPLES=OFF \
+    -DBUILD_CXX_EXE=OFF \
+    -DBUILD_SHARED_EXTRAS_LIB=OFF \
+    -DFAST_BUILD=ON \
+    -DZLIB=OFF \
+    -DFORTRAN=OFF \
+    -DCSHARP=OFF \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_INSTALL_PREFIX="${PKG_DIR}/src/highs_install" \
+    ${MAKE_ARG}
+
+  "${CMAKE_BIN}" --build "${PKG_DIR}/src/highs_build/build" \
+    --config Release -j 2
+  "${CMAKE_BIN}" --install "${PKG_DIR}/src/highs_build/build" \
+    --config Release
+  rm -rf src/highs_build src/highs_install/share
+
+  HIGHS_CFLAGS="-I./highs_install/include/highs -I./highs_install/include"
+  if [ -f "src/highs_install/lib/libhighs_extras.a" ]; then
+    HIGHS_LIBS="./highs_install/lib/libhighs.a ./highs_install/lib/libhighs_extras.a -lpthread"
+  else
+    HIGHS_LIBS="./highs_install/lib/libhighs.a -lpthread"
+  fi
+fi
+
+echo "Windows HiGHS configuration:"
+echo "  HIGHS_CFLAGS = ${HIGHS_CFLAGS}"
+echo "  HIGHS_LIBS   = ${HIGHS_LIBS}"
+
+sed \
+  -e "s|@HIGHS_CFLAGS@|${HIGHS_CFLAGS}|g" \
+  -e "s|@HIGHS_LIBS@|${HIGHS_LIBS}|g" \
+  src/Makevars.win.in > src/Makevars.win

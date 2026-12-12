@@ -1,0 +1,257 @@
+---
+title: "Transcriptomic Integration, Thermodynamics, and Network Topology"
+format:
+  html:
+    toc: true
+    minimal: true
+    fig-dpi: 110
+vignette: >
+  %\VignetteIndexEntry{Transcriptomic Integration, Thermodynamics, and Network Topology}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+Beyond pure stoichiometry, `cbmR` includes solvers for context-specific
+transcriptomic integration, thermodynamic flux feasibility, uniform polytope
+sampling, and metabolic network proximity.
+
+## Mapping expression onto GPR rules and context-specific solvers
+
+The package includes a **synthetic benchmark expression table**
+(`inst/extdata/ecoli_transcriptomics.csv`) generated for all 137 genes of
+*E. coli* core to contrast aerobic respiration against anaerobic fermentation.
+`map_gene_expression()` evaluates GPR trees using `min` across `AND` enzyme
+complexes and either `max` (`sum_or = FALSE`, GIMME/iMAT) or `sum`
+(`sum_or = TRUE`, E-Flux) across `OR` isoenzymes.
+
+```{r gpr-mapping}
+library(cbmR)
+
+json_path <- system.file("extdata", "ecoli_core.json", package = "cbmR")
+expr_path <- system.file("extdata", "ecoli_transcriptomics.csv",
+                         package = "cbmR")
+
+mod <- read_model(json_path)
+expr_df <- utils::read.csv(expr_path, stringsAsFactors = FALSE)
+expr_ana <- stats::setNames(expr_df$anaerobic, expr_df$gene_id)
+
+rxn_max <- map_gene_expression(mod, expr_ana, sum_or = FALSE)
+rxn_sum <- map_gene_expression(mod, expr_ana, sum_or = TRUE)
+
+key_rxns <- c("PFK", "LDH_D", "PFL", "CYTBD", "CS", "ATPS4r")
+data.frame(
+  rxn_id = key_rxns,
+  expr_max = round(unname(rxn_max[key_rxns]), 2),
+  expr_sum = round(unname(rxn_sum[key_rxns]), 2),
+  stringsAsFactors = FALSE
+)
+```
+
+Using the anaerobic profile, we can compare two LP methods (`run_eflux()`,
+`run_gimme()`) and two MILP reconstruction methods (`run_imat()`,
+`run_tinit()`):
+
+```{r omics-solvers}
+eflux_res <- run_eflux(mod, expr_ana, max_bound = 1000.0)
+gimme_res <- run_gimme(mod, expr_ana, cutoff = 15.0, obj_frac = 0.7)
+imat_res <- run_imat(
+  mod,
+  expr_ana,
+  low_quant = 0.25,
+  high_quant = 0.75,
+  eps = 0.5,
+  time_limit = 15.0
+)
+
+med_e <- stats::median(rxn_max, na.rm = TRUE)
+tinit_w <- ifelse(is.na(rxn_max), 0.1, ifelse(rxn_max >= med_e, -1.0, 1.0))
+tinit_res <- run_tinit(
+  mod,
+  weights = tinit_w,
+  task_rxns = "Biomass_Ecoli_core",
+  eps = 1e-3,
+  time_limit = 15.0
+)
+
+data.frame(
+  method = c("E-Flux", "GIMME", "iMAT", "tINIT"),
+  status = c(
+    eflux_res$status, gimme_res$status, imat_res$status, tinit_res$status
+  ),
+  summary = c(
+    sprintf("obj=%.4f", eflux_res$obj_val),
+    sprintf("inconsistency=%.2f", gimme_res$inconsistency_score),
+    sprintf("score=%.0f", imat_res$imat_score),
+    sprintf("active=%d", sum(tinit_res$active_rxns))
+  ),
+  stringsAsFactors = FALSE
+)
+```
+
+## Eliminating futile cycles with TMFA
+
+Stoichiometric balance alone permits thermodynamically impossible internal
+loops (`v2: A -> B` and `v3: B -> A` both carrying large positive flux).
+`run_tmfa()` uses a two-binary MILP coupling directionality to
+$\Delta_r G' = \Delta_r G'^0 + R T \sum_i S_{ij} \ln c_i$, allowing inactive
+reactions ($v_j = 0$) at equilibrium while excluding aqueous water and protons
+from the concentration sum by default.
+
+```{r tmfa}
+s_cyc <- matrix(
+  c(
+    1, -1,  1,  0,
+    0,  1, -1, -1
+  ),
+  nrow = 2,
+  byrow = TRUE
+)
+mod_cyc <- MetabolicModel$new(
+  S = s_cyc,
+  lb = c(0, 0, 0, 0),
+  ub = c(10, 100, 100, 10),
+  c = c(0, 0.01, 0.01, 1),
+  rxn_ids = c("v1", "v2", "v3", "v4"),
+  met_ids = c("A_c", "B_c")
+)
+
+fba_cyc <- run_fba(mod_cyc)
+tmfa_cyc <- run_tmfa(
+  model = mod_cyc,
+  th_rxns = c("v2", "v3"),
+  dg0 = c(-10.0, 10.0),
+  conc_min = 1e-5,
+  conc_max = 0.02,
+  time_limit = 15.0
+)
+
+cat(sprintf(
+  "Futile cycle -> FBA (v2=%.1f, v3=%.1f) | TMFA (v2=%.1f, v3=%.1f)\n",
+  fba_cyc$fluxes$flux[2], fba_cyc$fluxes$flux[3],
+  tmfa_cyc$fluxes$flux[2], tmfa_cyc$fluxes$flux[3]
+))
+```
+
+## Uniform flux sampling with ACHRS
+
+`run_achrs()` samples the steady-state polytope in parallel while enforcing
+both $S v = 0$, box bounds, and the objective half-space $c^T v \ge f \cdot z^*$
+at every Hit-and-Run step.
+
+```{r achrs}
+fba_opt <- run_fba(mod)$obj_val
+smp <- run_achrs(
+  model = mod,
+  n_samples = 200L,
+  thinning = 20L,
+  opt_frac = 0.9,
+  n_threads = 2L,
+  seed = 42L
+)
+
+sv_err <- max(abs(as.matrix(mod$S %*% smp)))
+min_bio_frac <- min(as.numeric(mod$c %*% smp)) / fba_opt
+cat(sprintf(
+  "ACHRS %dx%d | max|S*v| = %.2e | min(c^T v / z*) = %.4f\n",
+  nrow(smp), ncol(smp), sv_err, min_bio_frac
+))
+```
+
+## Metabolic graph projection and network proximity
+
+To test whether a pathway or differentially expressed gene set clusters in
+metabolic topology, we exclude high-degree currency metabolites and compute
+degree-stratified permutation Z-scores and Phipson-Smyth empirical p-values
+via `build_metabolic_graph()` and `calc_network_proximity()`.
+
+```{r network-proximity}
+currency_pat <- "^(h2o|h|atp|adp|amp|pi|nad|nadh|nadp|nadph|coa)_"
+currency_mets <- grep(currency_pat, mod$met_ids, value = TRUE)
+
+g_rxn <- build_metabolic_graph(
+  model = mod,
+  exclude_mets = currency_mets,
+  projection = "reaction",
+  n_threads = 2L
+)
+
+ferm_rxns <- intersect(
+  c("PFL", "LDH_D", "ALCD2x", "ACALD", "ACKr", "PTAr"),
+  g_rxn$node_ids
+)
+glyc_rxns <- intersect(
+  c("PFK", "FBA", "TPI", "GAPD", "PGK", "ENO", "PYK"),
+  g_rxn$node_ids
+)
+
+prox_intra <- calc_network_proximity(
+  graph = g_rxn,
+  set_A = glyc_rxns,
+  set_B = glyc_rxns,
+  n_perm = 500L,
+  metric = "closest",
+  n_bins = 4L,
+  n_threads = 2L,
+  seed = 42L
+)
+prox_cross <- calc_network_proximity(
+  graph = g_rxn,
+  set_A = glyc_rxns,
+  set_B = ferm_rxns,
+  n_perm = 500L,
+  metric = "closest",
+  n_bins = 4L,
+  n_threads = 2L,
+  seed = 42L
+)
+
+cat(sprintf(
+  "Intra-glycolysis          -> d_obs = %.3f | Z = %.2f | p = %.4f\n",
+  prox_intra$d_obs, prox_intra$z_score, prox_intra$p_value
+))
+cat(sprintf(
+  "Glycolysis vs fermentation -> d_obs = %.3f | Z = %.2f | p = %.4f\n",
+  prox_cross$d_obs, prox_cross$z_score, prox_cross$p_value
+))
+```
+
+## Proteome allocation and overflow metabolism (sMOMENT)
+
+Standard FBA predicts pure aerobic respiration regardless of glucose uptake
+rate. Adding a global metabolic enzyme mass budget via `run_smoment()` and the
+bundled kinetic dataset (`inst/extdata/ecoli_kinetics.csv`) reproduces aerobic
+acetate overflow as glucose uptake increases from `-5` to `-20` mmol/gDW/h:
+
+```{r smoment-overflow}
+kin_path <- system.file("extdata", "ecoli_kinetics.csv", package = "cbmR")
+kin_df <- utils::read.csv(kin_path, stringsAsFactors = FALSE)
+
+glc_grid <- c(-5, -10, -15, -20)
+ov_rows <- lapply(glc_grid, function(g_lb) {
+  m_tmp <- mod$clone(deep = TRUE)
+  m_tmp$set_bounds("EX_glc__D_e", lb = g_lb)
+  res <- run_smoment(
+    m_tmp, kin_df, p_tot = 0.25, sigma = 0.5, method = "pfba"
+  )
+  ac_flx <- res$fluxes$flux[res$fluxes$rxn_id == "EX_ac_e"]
+  data.frame(
+    glc_lb = g_lb,
+    growth = round(res$obj_val, 4),
+    acetate = round(ac_flx, 3),
+    proteome_g = round(res$proteome_used, 4),
+    shadow_price = round(res$proteome_shadow_price, 3),
+    stringsAsFactors = FALSE
+  )
+})
+do.call(rbind, ov_rows)
+
+mod_hi <- mod$clone(deep = TRUE)
+mod_hi$set_bounds("EX_glc__D_e", lb = -15)
+sm_hi <- run_smoment(mod_hi, kin_df, p_tot = 0.25, sigma = 0.5, method = "pfba")
+prot_diag <- analyze_proteome_allocation(sm_hi, top_n = 8L)
+head(prot_diag$subsystems, 5)
+
+if (requireNamespace("ggplot2", quietly = TRUE)) {
+  plot_proteome_allocation(sm_hi, top_n = 10L)
+}
+```

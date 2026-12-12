@@ -1,0 +1,71 @@
+rxn_id,kcat_per_sec,mw_kda,pathway
+GLCpts,95.0,88.0,Glycolysis
+PGI,180.0,123.0,Glycolysis
+PFK,140.0,140.0,Glycolysis
+FBA,120.0,78.0,Glycolysis
+TPI,430.0,54.0,Glycolysis
+GAPD,220.0,142.0,Glycolysis
+PGK,350.0,41.0,Glycolysis
+PGM,300.0,57.0,Glycolysis
+ENO,210.0,91.0,Glycolysis
+PYK,260.0,203.0,Glycolysis
+FBP,28.0,147.0,Glycolysis
+PPS,22.0,175.0,Glycolysis
+G6PDH2r,95.0,111.0,Pentose Phosphate
+PGL,160.0,36.0,Pentose Phosphate
+GND,75.0,103.0,Pentose Phosphate
+RPI,250.0,46.0,Pentose Phosphate
+RPE,220.0,49.0,Pentose Phosphate
+TKT1,65.0,144.0,Pentose Phosphate
+TKT2,65.0,144.0,Pentose Phosphate
+TALA,70.0,70.0,Pentose Phosphate
+PDH,85.0,280.0,TCA Cycle
+CS,42.0,192.0,TCA Cycle
+ACONTa,32.0,98.0,TCA Cycle
+ACONTb,32.0,98.0,TCA Cycle
+ICDHyr,50.0,92.0,TCA Cycle
+AKGDH,30.0,320.0,TCA Cycle
+SUCOAS,48.0,142.0,TCA Cycle
+SUCDi,32.0,120.0,TCA Cycle
+FUM,110.0,195.0,TCA Cycle
+MDH,95.0,65.0,TCA Cycle
+ICL,30.0,190.0,Anaplerosis
+MALS,45.0,60.0,Anaplerosis
+PPC,55.0,198.0,Anaplerosis
+PPCK,42.0,60.0,Anaplerosis
+ME1,50.0,250.0,Anaplerosis
+ME2,45.0,320.0,Anaplerosis
+NADH16,115.0,530.0,Oxidative Phosphorylation
+CYTBD,220.0,101.0,Oxidative Phosphorylation
+ATPS4r,190.0,530.0,Oxidative Phosphorylation
+FRD7,35.0,121.0,Oxidative Phosphorylation
+THD2,55.0,105.0,Oxidative Phosphorylation
+NADTRHD,75.0,52.0,Oxidative Phosphorylation
+PTAr,340.0,77.0,Fermentation
+ACKr,380.0,86.0,Fermentation
+PFL,14.0,170.0,Fermentation
+LDH_D,45.0,146.0,Fermentation
+ACALD,55.0,192.0,Fermentation
+ALCD2x,60.0,192.0,Fermentation
+ACt2r,280.0,58.0,Transport
+PYRt2,45.0,62.0,Transport
+D_LACt2,45.0,60.0,Transport
+ETOHt2r,65.0,55.0,Transport
+FORt2,50.0,58.0,Transport
+FORti,50.0,58.0,Transport
+ACALDt,55.0,55.0,Transport
+SUCCt2_2,50.0,62.0,Transport
+SUCCt3,50.0,62.0,Transport
+FUMt2_2,50.0,60.0,Transport
+MALt2_2,50.0,60.0,Transport
+FRUpts2,90.0,92.0,Transport
+GLNabc,45.0,115.0,Transport
+GLUt2r,65.0,52.0,Transport
+AKGt2r,55.0,49.0,Transport
+PIt2r,280.0,55.0,Transport
+NH4t,350.0,45.0,Transport
+GLUDy,65.0,292.0,Nitrogen Metabolism
+GLNS,40.0,620.0,Nitrogen Metabolism
+GLUSy,35.0,218.0,Nitrogen Metabolism
+GLUN,55.0,140.0,Nitrogen Metabolism
+ADK1,250.0,24.0,Nucleotide Salvage

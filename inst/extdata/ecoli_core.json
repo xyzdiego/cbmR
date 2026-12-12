@@ -1,0 +1,2232 @@
+{
+  "id": "cbmR_model",
+  "compartments": {
+    "c": "c",
+    "e": "e"
+  },
+  "metabolites": [
+    {
+      "id": "13dpg_c",
+      "name": "13dpg_c",
+      "compartment": "c"
+    },
+    {
+      "id": "2pg_c",
+      "name": "2pg_c",
+      "compartment": "c"
+    },
+    {
+      "id": "3pg_c",
+      "name": "3pg_c",
+      "compartment": "c"
+    },
+    {
+      "id": "6pgc_c",
+      "name": "6pgc_c",
+      "compartment": "c"
+    },
+    {
+      "id": "6pgl_c",
+      "name": "6pgl_c",
+      "compartment": "c"
+    },
+    {
+      "id": "ac_c",
+      "name": "ac_c",
+      "compartment": "c"
+    },
+    {
+      "id": "ac_e",
+      "name": "ac_e",
+      "compartment": "e"
+    },
+    {
+      "id": "acald_c",
+      "name": "acald_c",
+      "compartment": "c"
+    },
+    {
+      "id": "acald_e",
+      "name": "acald_e",
+      "compartment": "e"
+    },
+    {
+      "id": "accoa_c",
+      "name": "accoa_c",
+      "compartment": "c"
+    },
+    {
+      "id": "acon_C_c",
+      "name": "acon_C_c",
+      "compartment": "c"
+    },
+    {
+      "id": "actp_c",
+      "name": "actp_c",
+      "compartment": "c"
+    },
+    {
+      "id": "adp_c",
+      "name": "adp_c",
+      "compartment": "c"
+    },
+    {
+      "id": "akg_c",
+      "name": "akg_c",
+      "compartment": "c"
+    },
+    {
+      "id": "akg_e",
+      "name": "akg_e",
+      "compartment": "e"
+    },
+    {
+      "id": "amp_c",
+      "name": "amp_c",
+      "compartment": "c"
+    },
+    {
+      "id": "atp_c",
+      "name": "atp_c",
+      "compartment": "c"
+    },
+    {
+      "id": "cit_c",
+      "name": "cit_c",
+      "compartment": "c"
+    },
+    {
+      "id": "co2_c",
+      "name": "co2_c",
+      "compartment": "c"
+    },
+    {
+      "id": "co2_e",
+      "name": "co2_e",
+      "compartment": "e"
+    },
+    {
+      "id": "coa_c",
+      "name": "coa_c",
+      "compartment": "c"
+    },
+    {
+      "id": "dhap_c",
+      "name": "dhap_c",
+      "compartment": "c"
+    },
+    {
+      "id": "e4p_c",
+      "name": "e4p_c",
+      "compartment": "c"
+    },
+    {
+      "id": "etoh_c",
+      "name": "etoh_c",
+      "compartment": "c"
+    },
+    {
+      "id": "etoh_e",
+      "name": "etoh_e",
+      "compartment": "e"
+    },
+    {
+      "id": "f6p_c",
+      "name": "f6p_c",
+      "compartment": "c"
+    },
+    {
+      "id": "fdp_c",
+      "name": "fdp_c",
+      "compartment": "c"
+    },
+    {
+      "id": "for_c",
+      "name": "for_c",
+      "compartment": "c"
+    },
+    {
+      "id": "for_e",
+      "name": "for_e",
+      "compartment": "e"
+    },
+    {
+      "id": "fru_e",
+      "name": "fru_e",
+      "compartment": "e"
+    },
+    {
+      "id": "fum_c",
+      "name": "fum_c",
+      "compartment": "c"
+    },
+    {
+      "id": "fum_e",
+      "name": "fum_e",
+      "compartment": "e"
+    },
+    {
+      "id": "g3p_c",
+      "name": "g3p_c",
+      "compartment": "c"
+    },
+    {
+      "id": "g6p_c",
+      "name": "g6p_c",
+      "compartment": "c"
+    },
+    {
+      "id": "glc__D_e",
+      "name": "glc__D_e",
+      "compartment": "e"
+    },
+    {
+      "id": "gln__L_c",
+      "name": "gln__L_c",
+      "compartment": "c"
+    },
+    {
+      "id": "gln__L_e",
+      "name": "gln__L_e",
+      "compartment": "e"
+    },
+    {
+      "id": "glu__L_c",
+      "name": "glu__L_c",
+      "compartment": "c"
+    },
+    {
+      "id": "glu__L_e",
+      "name": "glu__L_e",
+      "compartment": "e"
+    },
+    {
+      "id": "glx_c",
+      "name": "glx_c",
+      "compartment": "c"
+    },
+    {
+      "id": "h2o_c",
+      "name": "h2o_c",
+      "compartment": "c"
+    },
+    {
+      "id": "h2o_e",
+      "name": "h2o_e",
+      "compartment": "e"
+    },
+    {
+      "id": "h_c",
+      "name": "h_c",
+      "compartment": "c"
+    },
+    {
+      "id": "h_e",
+      "name": "h_e",
+      "compartment": "e"
+    },
+    {
+      "id": "icit_c",
+      "name": "icit_c",
+      "compartment": "c"
+    },
+    {
+      "id": "lac__D_c",
+      "name": "lac__D_c",
+      "compartment": "c"
+    },
+    {
+      "id": "lac__D_e",
+      "name": "lac__D_e",
+      "compartment": "e"
+    },
+    {
+      "id": "mal__L_c",
+      "name": "mal__L_c",
+      "compartment": "c"
+    },
+    {
+      "id": "mal__L_e",
+      "name": "mal__L_e",
+      "compartment": "e"
+    },
+    {
+      "id": "nad_c",
+      "name": "nad_c",
+      "compartment": "c"
+    },
+    {
+      "id": "nadh_c",
+      "name": "nadh_c",
+      "compartment": "c"
+    },
+    {
+      "id": "nadp_c",
+      "name": "nadp_c",
+      "compartment": "c"
+    },
+    {
+      "id": "nadph_c",
+      "name": "nadph_c",
+      "compartment": "c"
+    },
+    {
+      "id": "nh4_c",
+      "name": "nh4_c",
+      "compartment": "c"
+    },
+    {
+      "id": "nh4_e",
+      "name": "nh4_e",
+      "compartment": "e"
+    },
+    {
+      "id": "o2_c",
+      "name": "o2_c",
+      "compartment": "c"
+    },
+    {
+      "id": "o2_e",
+      "name": "o2_e",
+      "compartment": "e"
+    },
+    {
+      "id": "oaa_c",
+      "name": "oaa_c",
+      "compartment": "c"
+    },
+    {
+      "id": "pep_c",
+      "name": "pep_c",
+      "compartment": "c"
+    },
+    {
+      "id": "pi_c",
+      "name": "pi_c",
+      "compartment": "c"
+    },
+    {
+      "id": "pi_e",
+      "name": "pi_e",
+      "compartment": "e"
+    },
+    {
+      "id": "pyr_c",
+      "name": "pyr_c",
+      "compartment": "c"
+    },
+    {
+      "id": "pyr_e",
+      "name": "pyr_e",
+      "compartment": "e"
+    },
+    {
+      "id": "q8_c",
+      "name": "q8_c",
+      "compartment": "c"
+    },
+    {
+      "id": "q8h2_c",
+      "name": "q8h2_c",
+      "compartment": "c"
+    },
+    {
+      "id": "r5p_c",
+      "name": "r5p_c",
+      "compartment": "c"
+    },
+    {
+      "id": "ru5p__D_c",
+      "name": "ru5p__D_c",
+      "compartment": "c"
+    },
+    {
+      "id": "s7p_c",
+      "name": "s7p_c",
+      "compartment": "c"
+    },
+    {
+      "id": "succ_c",
+      "name": "succ_c",
+      "compartment": "c"
+    },
+    {
+      "id": "succ_e",
+      "name": "succ_e",
+      "compartment": "e"
+    },
+    {
+      "id": "succoa_c",
+      "name": "succoa_c",
+      "compartment": "c"
+    },
+    {
+      "id": "xu5p__D_c",
+      "name": "xu5p__D_c",
+      "compartment": "c"
+    }
+  ],
+  "reactions": [
+    {
+      "id": "ACALD",
+      "name": "ACALD",
+      "metabolites": {
+        "acald_c": -1,
+        "accoa_c": 1,
+        "coa_c": -1,
+        "h_c": 1,
+        "nad_c": -1,
+        "nadh_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b0351 or b1241",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "ACALDt",
+      "name": "ACALDt",
+      "metabolites": {
+        "acald_c": 1,
+        "acald_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "s0001",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "ACKr",
+      "name": "ACKr",
+      "metabolites": {
+        "ac_c": -1,
+        "actp_c": 1,
+        "adp_c": 1,
+        "atp_c": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2296 or b3115 or b1849",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "ACONTa",
+      "name": "ACONTa",
+      "metabolites": {
+        "acon_C_c": 1,
+        "cit_c": -1,
+        "h2o_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b0118 or b1276",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "ACONTb",
+      "name": "ACONTb",
+      "metabolites": {
+        "acon_C_c": -1,
+        "h2o_c": -1,
+        "icit_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b0118 or b1276",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "ACt2r",
+      "name": "ACt2r",
+      "metabolites": {
+        "ac_c": 1,
+        "ac_e": -1,
+        "h_c": 1,
+        "h_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "ADK1",
+      "name": "ADK1",
+      "metabolites": {
+        "adp_c": 2,
+        "amp_c": -1,
+        "atp_c": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b0474",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "AKGDH",
+      "name": "AKGDH",
+      "metabolites": {
+        "akg_c": -1,
+        "co2_c": 1,
+        "coa_c": -1,
+        "nad_c": -1,
+        "nadh_c": 1,
+        "succoa_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b0726 and b0116 and b0727",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "AKGt2r",
+      "name": "AKGt2r",
+      "metabolites": {
+        "akg_c": 1,
+        "akg_e": -1,
+        "h_c": 1,
+        "h_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2587",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "ALCD2x",
+      "name": "ALCD2x",
+      "metabolites": {
+        "acald_c": 1,
+        "etoh_c": -1,
+        "h_c": 1,
+        "nad_c": -1,
+        "nadh_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b1478 or b0356 or b1241",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "ATPM",
+      "name": "ATPM",
+      "metabolites": {
+        "adp_c": 1,
+        "atp_c": -1,
+        "h2o_c": -1,
+        "h_c": 1,
+        "pi_c": 1
+      },
+      "lower_bound": 8.39,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "ATPS4r",
+      "name": "ATPS4r",
+      "metabolites": {
+        "adp_c": -1,
+        "atp_c": 1,
+        "h2o_c": 1,
+        "h_c": 3,
+        "h_e": -4,
+        "pi_c": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "(b3738 and b3736 and b3737 and b3735 and b3733 and b3731 and b3732 and b3734) or (b3734 and b3732 and b3731 and b3733 and b3735 and b3737 and b3736 and b3738 and b3739)",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "Biomass_Ecoli_core",
+      "name": "Biomass_Ecoli_core",
+      "metabolites": {
+        "3pg_c": -1.496,
+        "accoa_c": -3.7478,
+        "adp_c": 59.81,
+        "akg_c": 4.1182,
+        "atp_c": -59.81,
+        "coa_c": 3.7478,
+        "e4p_c": -0.361,
+        "f6p_c": -0.0709,
+        "g3p_c": -0.129,
+        "g6p_c": -0.205,
+        "gln__L_c": -0.2557,
+        "glu__L_c": -4.9414,
+        "h2o_c": -59.81,
+        "h_c": 59.81,
+        "nad_c": -3.547,
+        "nadh_c": 3.547,
+        "nadp_c": 13.0279,
+        "nadph_c": -13.0279,
+        "oaa_c": -1.7867,
+        "pep_c": -0.5191,
+        "pi_c": 59.81,
+        "pyr_c": -2.8328,
+        "r5p_c": -0.8977
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 1
+    },
+    {
+      "id": "CO2t",
+      "name": "CO2t",
+      "metabolites": {
+        "co2_c": 1,
+        "co2_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "s0001",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "CS",
+      "name": "CS",
+      "metabolites": {
+        "accoa_c": -1,
+        "cit_c": 1,
+        "coa_c": 1,
+        "h2o_c": -1,
+        "h_c": 1,
+        "oaa_c": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b0720",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "CYTBD",
+      "name": "CYTBD",
+      "metabolites": {
+        "h2o_c": 1,
+        "h_c": -2,
+        "h_e": 2,
+        "o2_c": -0.5,
+        "q8_c": 1,
+        "q8h2_c": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "(b0978 and b0979) or (b0733 and b0734)",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "D_LACt2",
+      "name": "D_LACt2",
+      "metabolites": {
+        "h_c": 1,
+        "h_e": -1,
+        "lac__D_c": 1,
+        "lac__D_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2975 or b3603",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "ENO",
+      "name": "ENO",
+      "metabolites": {
+        "2pg_c": -1,
+        "h2o_c": 1,
+        "pep_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2779",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "ETOHt2r",
+      "name": "ETOHt2r",
+      "metabolites": {
+        "etoh_c": 1,
+        "etoh_e": -1,
+        "h_c": 1,
+        "h_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_ac_e",
+      "name": "EX_ac_e",
+      "metabolites": {
+        "ac_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_acald_e",
+      "name": "EX_acald_e",
+      "metabolites": {
+        "acald_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_akg_e",
+      "name": "EX_akg_e",
+      "metabolites": {
+        "akg_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_co2_e",
+      "name": "EX_co2_e",
+      "metabolites": {
+        "co2_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_etoh_e",
+      "name": "EX_etoh_e",
+      "metabolites": {
+        "etoh_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_for_e",
+      "name": "EX_for_e",
+      "metabolites": {
+        "for_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_fru_e",
+      "name": "EX_fru_e",
+      "metabolites": {
+        "fru_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_fum_e",
+      "name": "EX_fum_e",
+      "metabolites": {
+        "fum_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_glc__D_e",
+      "name": "EX_glc__D_e",
+      "metabolites": {
+        "glc__D_e": -1
+      },
+      "lower_bound": -10,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_gln__L_e",
+      "name": "EX_gln__L_e",
+      "metabolites": {
+        "gln__L_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_glu__L_e",
+      "name": "EX_glu__L_e",
+      "metabolites": {
+        "glu__L_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_h_e",
+      "name": "EX_h_e",
+      "metabolites": {
+        "h_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_h2o_e",
+      "name": "EX_h2o_e",
+      "metabolites": {
+        "h2o_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_lac__D_e",
+      "name": "EX_lac__D_e",
+      "metabolites": {
+        "lac__D_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_mal__L_e",
+      "name": "EX_mal__L_e",
+      "metabolites": {
+        "mal__L_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_nh4_e",
+      "name": "EX_nh4_e",
+      "metabolites": {
+        "nh4_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_o2_e",
+      "name": "EX_o2_e",
+      "metabolites": {
+        "o2_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_pi_e",
+      "name": "EX_pi_e",
+      "metabolites": {
+        "pi_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_pyr_e",
+      "name": "EX_pyr_e",
+      "metabolites": {
+        "pyr_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "EX_succ_e",
+      "name": "EX_succ_e",
+      "metabolites": {
+        "succ_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "FBA",
+      "name": "FBA",
+      "metabolites": {
+        "dhap_c": 1,
+        "fdp_c": -1,
+        "g3p_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b1773 or b2097 or b2925",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "FBP",
+      "name": "FBP",
+      "metabolites": {
+        "f6p_c": 1,
+        "fdp_c": -1,
+        "h2o_c": -1,
+        "pi_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b3925 or b4232",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "FORt2",
+      "name": "FORt2",
+      "metabolites": {
+        "for_c": 1,
+        "for_e": -1,
+        "h_c": 1,
+        "h_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b0904 or b2492",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "FORti",
+      "name": "FORti",
+      "metabolites": {
+        "for_c": -1,
+        "for_e": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b0904 or b2492",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "FRD7",
+      "name": "FRD7",
+      "metabolites": {
+        "fum_c": -1,
+        "q8_c": 1,
+        "q8h2_c": -1,
+        "succ_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b4153 and b4151 and b4152 and b4154",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "FRUpts2",
+      "name": "FRUpts2",
+      "metabolites": {
+        "f6p_c": 1,
+        "fru_e": -1,
+        "pep_c": -1,
+        "pyr_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2415 and b1818 and b1817 and b1819 and b2416",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "FUM",
+      "name": "FUM",
+      "metabolites": {
+        "fum_c": -1,
+        "h2o_c": -1,
+        "mal__L_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b4122 or b1612 or b1611",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "FUMt2_2",
+      "name": "FUMt2_2",
+      "metabolites": {
+        "fum_c": 1,
+        "fum_e": -1,
+        "h_c": 2,
+        "h_e": -2
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b3528",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "G6PDH2r",
+      "name": "G6PDH2r",
+      "metabolites": {
+        "6pgl_c": 1,
+        "g6p_c": -1,
+        "h_c": 1,
+        "nadp_c": -1,
+        "nadph_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b1852",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "GAPD",
+      "name": "GAPD",
+      "metabolites": {
+        "13dpg_c": 1,
+        "g3p_c": -1,
+        "h_c": 1,
+        "nad_c": -1,
+        "nadh_c": 1,
+        "pi_c": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b1779",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "GLCpts",
+      "name": "GLCpts",
+      "metabolites": {
+        "g6p_c": 1,
+        "glc__D_e": -1,
+        "pep_c": -1,
+        "pyr_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "(b2415 and b1818 and b1817 and b1819 and b2416) or (b2415 and b2417 and b1101 and b2416) or (b2415 and b2417 and b1621 and b2416)",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "GLNS",
+      "name": "GLNS",
+      "metabolites": {
+        "adp_c": 1,
+        "atp_c": -1,
+        "gln__L_c": 1,
+        "glu__L_c": -1,
+        "h_c": 1,
+        "nh4_c": -1,
+        "pi_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b3870 or b1297",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "GLNabc",
+      "name": "GLNabc",
+      "metabolites": {
+        "adp_c": 1,
+        "atp_c": -1,
+        "gln__L_c": 1,
+        "gln__L_e": -1,
+        "h2o_c": -1,
+        "h_c": 1,
+        "pi_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b0810 and b0811 and b0809",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "GLUDy",
+      "name": "GLUDy",
+      "metabolites": {
+        "akg_c": 1,
+        "glu__L_c": -1,
+        "h2o_c": -1,
+        "h_c": 1,
+        "nadp_c": -1,
+        "nadph_c": 1,
+        "nh4_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b1761",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "GLUN",
+      "name": "GLUN",
+      "metabolites": {
+        "gln__L_c": -1,
+        "glu__L_c": 1,
+        "h2o_c": -1,
+        "nh4_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b0485 or b1812 or b1524",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "GLUSy",
+      "name": "GLUSy",
+      "metabolites": {
+        "akg_c": -1,
+        "gln__L_c": -1,
+        "glu__L_c": 2,
+        "h_c": -1,
+        "nadp_c": 1,
+        "nadph_c": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b3212 and b3213",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "GLUt2r",
+      "name": "GLUt2r",
+      "metabolites": {
+        "glu__L_c": 1,
+        "glu__L_e": -1,
+        "h_c": 1,
+        "h_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b4077",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "GND",
+      "name": "GND",
+      "metabolites": {
+        "6pgc_c": -1,
+        "co2_c": 1,
+        "nadp_c": -1,
+        "nadph_c": 1,
+        "ru5p__D_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2029",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "H2Ot",
+      "name": "H2Ot",
+      "metabolites": {
+        "h2o_c": 1,
+        "h2o_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b0875 or s0001",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "ICDHyr",
+      "name": "ICDHyr",
+      "metabolites": {
+        "akg_c": 1,
+        "co2_c": 1,
+        "icit_c": -1,
+        "nadp_c": -1,
+        "nadph_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b1136",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "ICL",
+      "name": "ICL",
+      "metabolites": {
+        "glx_c": 1,
+        "icit_c": -1,
+        "succ_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b4015",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "LDH_D",
+      "name": "LDH_D",
+      "metabolites": {
+        "h_c": 1,
+        "lac__D_c": -1,
+        "nad_c": -1,
+        "nadh_c": 1,
+        "pyr_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2133 or b1380",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "MALS",
+      "name": "MALS",
+      "metabolites": {
+        "accoa_c": -1,
+        "coa_c": 1,
+        "glx_c": -1,
+        "h2o_c": -1,
+        "h_c": 1,
+        "mal__L_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b4014 or b2976",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "MALt2_2",
+      "name": "MALt2_2",
+      "metabolites": {
+        "h_c": 2,
+        "h_e": -2,
+        "mal__L_c": 1,
+        "mal__L_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b3528",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "MDH",
+      "name": "MDH",
+      "metabolites": {
+        "h_c": 1,
+        "mal__L_c": -1,
+        "nad_c": -1,
+        "nadh_c": 1,
+        "oaa_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b3236",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "ME1",
+      "name": "ME1",
+      "metabolites": {
+        "co2_c": 1,
+        "mal__L_c": -1,
+        "nad_c": -1,
+        "nadh_c": 1,
+        "pyr_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b1479",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "ME2",
+      "name": "ME2",
+      "metabolites": {
+        "co2_c": 1,
+        "mal__L_c": -1,
+        "nadp_c": -1,
+        "nadph_c": 1,
+        "pyr_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2463",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "NADH16",
+      "name": "NADH16",
+      "metabolites": {
+        "h_c": -4,
+        "h_e": 3,
+        "nad_c": 1,
+        "nadh_c": -1,
+        "q8_c": -1,
+        "q8h2_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2287 and b2285 and b2283 and b2281 and b2279 and b2277 and b2276 and b2278 and b2280 and b2282 and b2284 and b2286 and b2288",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "NADTRHD",
+      "name": "NADTRHD",
+      "metabolites": {
+        "nad_c": -1,
+        "nadh_c": 1,
+        "nadp_c": 1,
+        "nadph_c": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b3962 or (b1602 and b1603)",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "NH4t",
+      "name": "NH4t",
+      "metabolites": {
+        "nh4_c": 1,
+        "nh4_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "s0001 or b0451",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "O2t",
+      "name": "O2t",
+      "metabolites": {
+        "o2_c": 1,
+        "o2_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "s0001",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "PDH",
+      "name": "PDH",
+      "metabolites": {
+        "accoa_c": 1,
+        "co2_c": 1,
+        "coa_c": -1,
+        "nad_c": -1,
+        "nadh_c": 1,
+        "pyr_c": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b0115 and b0114 and b0116",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "PFK",
+      "name": "PFK",
+      "metabolites": {
+        "adp_c": 1,
+        "atp_c": -1,
+        "f6p_c": -1,
+        "fdp_c": 1,
+        "h_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b3916 or b1723",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "PFL",
+      "name": "PFL",
+      "metabolites": {
+        "accoa_c": 1,
+        "coa_c": -1,
+        "for_c": 1,
+        "pyr_c": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "(b0902 and b3114) or (b0903 and b0902 and b2579) or (b0902 and b0903) or (b3951 and b3952)",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "PGI",
+      "name": "PGI",
+      "metabolites": {
+        "f6p_c": 1,
+        "g6p_c": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b4025",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "PGK",
+      "name": "PGK",
+      "metabolites": {
+        "13dpg_c": 1,
+        "3pg_c": -1,
+        "adp_c": 1,
+        "atp_c": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2926",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "PGL",
+      "name": "PGL",
+      "metabolites": {
+        "6pgc_c": 1,
+        "6pgl_c": -1,
+        "h2o_c": -1,
+        "h_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b0767",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "PGM",
+      "name": "PGM",
+      "metabolites": {
+        "2pg_c": -1,
+        "3pg_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b4395 or b3612 or b0755",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "PIt2r",
+      "name": "PIt2r",
+      "metabolites": {
+        "h_c": 1,
+        "h_e": -1,
+        "pi_c": 1,
+        "pi_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2987 or b3493",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "PPC",
+      "name": "PPC",
+      "metabolites": {
+        "co2_c": -1,
+        "h2o_c": -1,
+        "h_c": 1,
+        "oaa_c": 1,
+        "pep_c": -1,
+        "pi_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b3956",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "PPCK",
+      "name": "PPCK",
+      "metabolites": {
+        "adp_c": 1,
+        "atp_c": -1,
+        "co2_c": 1,
+        "oaa_c": -1,
+        "pep_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b3403",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "PPS",
+      "name": "PPS",
+      "metabolites": {
+        "amp_c": 1,
+        "atp_c": -1,
+        "h2o_c": -1,
+        "h_c": 2,
+        "pep_c": 1,
+        "pi_c": 1,
+        "pyr_c": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b1702",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "PTAr",
+      "name": "PTAr",
+      "metabolites": {
+        "accoa_c": -1,
+        "actp_c": 1,
+        "coa_c": 1,
+        "pi_c": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2297 or b2458",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "PYK",
+      "name": "PYK",
+      "metabolites": {
+        "adp_c": -1,
+        "atp_c": 1,
+        "h_c": -1,
+        "pep_c": -1,
+        "pyr_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b1854 or b1676",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "PYRt2",
+      "name": "PYRt2",
+      "metabolites": {
+        "h_c": 1,
+        "h_e": -1,
+        "pyr_c": 1,
+        "pyr_e": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "RPE",
+      "name": "RPE",
+      "metabolites": {
+        "ru5p__D_c": -1,
+        "xu5p__D_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b3386 or b4301",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "RPI",
+      "name": "RPI",
+      "metabolites": {
+        "r5p_c": -1,
+        "ru5p__D_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2914 or b4090",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "SUCCt2_2",
+      "name": "SUCCt2_2",
+      "metabolites": {
+        "h_c": 2,
+        "h_e": -2,
+        "succ_c": 1,
+        "succ_e": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b3528",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "SUCCt3",
+      "name": "SUCCt3",
+      "metabolites": {
+        "h_c": 1,
+        "h_e": -1,
+        "succ_c": -1,
+        "succ_e": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "SUCDi",
+      "name": "SUCDi",
+      "metabolites": {
+        "fum_c": 1,
+        "q8_c": -1,
+        "q8h2_c": 1,
+        "succ_c": -1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b0723 and b0721 and b0722 and b0724",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "SUCOAS",
+      "name": "SUCOAS",
+      "metabolites": {
+        "adp_c": 1,
+        "atp_c": -1,
+        "coa_c": -1,
+        "pi_c": 1,
+        "succ_c": -1,
+        "succoa_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b0728 and b0729",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "TALA",
+      "name": "TALA",
+      "metabolites": {
+        "e4p_c": 1,
+        "f6p_c": 1,
+        "g3p_c": -1,
+        "s7p_c": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2464 or b0008",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "THD2",
+      "name": "THD2",
+      "metabolites": {
+        "h_c": 2,
+        "h_e": -2,
+        "nad_c": 1,
+        "nadh_c": -1,
+        "nadp_c": -1,
+        "nadph_c": 1
+      },
+      "lower_bound": 0,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b1602 and b1603",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "TKT1",
+      "name": "TKT1",
+      "metabolites": {
+        "g3p_c": 1,
+        "r5p_c": -1,
+        "s7p_c": 1,
+        "xu5p__D_c": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2935 or b2465",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "TKT2",
+      "name": "TKT2",
+      "metabolites": {
+        "e4p_c": -1,
+        "f6p_c": 1,
+        "g3p_c": 1,
+        "xu5p__D_c": -1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b2935 or b2465",
+      "objective_coefficient": 0
+    },
+    {
+      "id": "TPI",
+      "name": "TPI",
+      "metabolites": {
+        "dhap_c": -1,
+        "g3p_c": 1
+      },
+      "lower_bound": -1000,
+      "upper_bound": 1000,
+      "gene_reaction_rule": "b3919",
+      "objective_coefficient": 0
+    }
+  ],
+  "genes": [
+    {
+      "id": "b1241",
+      "name": "b1241"
+    },
+    {
+      "id": "b0351",
+      "name": "b0351"
+    },
+    {
+      "id": "s0001",
+      "name": "s0001"
+    },
+    {
+      "id": "b3115",
+      "name": "b3115"
+    },
+    {
+      "id": "b1849",
+      "name": "b1849"
+    },
+    {
+      "id": "b2296",
+      "name": "b2296"
+    },
+    {
+      "id": "b1276",
+      "name": "b1276"
+    },
+    {
+      "id": "b0118",
+      "name": "b0118"
+    },
+    {
+      "id": "b0474",
+      "name": "b0474"
+    },
+    {
+      "id": "b0116",
+      "name": "b0116"
+    },
+    {
+      "id": "b0726",
+      "name": "b0726"
+    },
+    {
+      "id": "b0727",
+      "name": "b0727"
+    },
+    {
+      "id": "b2587",
+      "name": "b2587"
+    },
+    {
+      "id": "b0356",
+      "name": "b0356"
+    },
+    {
+      "id": "b1478",
+      "name": "b1478"
+    },
+    {
+      "id": "b3735",
+      "name": "b3735"
+    },
+    {
+      "id": "b3733",
+      "name": "b3733"
+    },
+    {
+      "id": "b3734",
+      "name": "b3734"
+    },
+    {
+      "id": "b3732",
+      "name": "b3732"
+    },
+    {
+      "id": "b3736",
+      "name": "b3736"
+    },
+    {
+      "id": "b3738",
+      "name": "b3738"
+    },
+    {
+      "id": "b3731",
+      "name": "b3731"
+    },
+    {
+      "id": "b3737",
+      "name": "b3737"
+    },
+    {
+      "id": "b3739",
+      "name": "b3739"
+    },
+    {
+      "id": "b0720",
+      "name": "b0720"
+    },
+    {
+      "id": "b0733",
+      "name": "b0733"
+    },
+    {
+      "id": "b0979",
+      "name": "b0979"
+    },
+    {
+      "id": "b0978",
+      "name": "b0978"
+    },
+    {
+      "id": "b0734",
+      "name": "b0734"
+    },
+    {
+      "id": "b2975",
+      "name": "b2975"
+    },
+    {
+      "id": "b3603",
+      "name": "b3603"
+    },
+    {
+      "id": "b2779",
+      "name": "b2779"
+    },
+    {
+      "id": "b1773",
+      "name": "b1773"
+    },
+    {
+      "id": "b2925",
+      "name": "b2925"
+    },
+    {
+      "id": "b2097",
+      "name": "b2097"
+    },
+    {
+      "id": "b4232",
+      "name": "b4232"
+    },
+    {
+      "id": "b3925",
+      "name": "b3925"
+    },
+    {
+      "id": "b0904",
+      "name": "b0904"
+    },
+    {
+      "id": "b2492",
+      "name": "b2492"
+    },
+    {
+      "id": "b4154",
+      "name": "b4154"
+    },
+    {
+      "id": "b4152",
+      "name": "b4152"
+    },
+    {
+      "id": "b4153",
+      "name": "b4153"
+    },
+    {
+      "id": "b4151",
+      "name": "b4151"
+    },
+    {
+      "id": "b1819",
+      "name": "b1819"
+    },
+    {
+      "id": "b1817",
+      "name": "b1817"
+    },
+    {
+      "id": "b2415",
+      "name": "b2415"
+    },
+    {
+      "id": "b1818",
+      "name": "b1818"
+    },
+    {
+      "id": "b2416",
+      "name": "b2416"
+    },
+    {
+      "id": "b1611",
+      "name": "b1611"
+    },
+    {
+      "id": "b4122",
+      "name": "b4122"
+    },
+    {
+      "id": "b1612",
+      "name": "b1612"
+    },
+    {
+      "id": "b3528",
+      "name": "b3528"
+    },
+    {
+      "id": "b1852",
+      "name": "b1852"
+    },
+    {
+      "id": "b1779",
+      "name": "b1779"
+    },
+    {
+      "id": "b1621",
+      "name": "b1621"
+    },
+    {
+      "id": "b1101",
+      "name": "b1101"
+    },
+    {
+      "id": "b2417",
+      "name": "b2417"
+    },
+    {
+      "id": "b3870",
+      "name": "b3870"
+    },
+    {
+      "id": "b1297",
+      "name": "b1297"
+    },
+    {
+      "id": "b0809",
+      "name": "b0809"
+    },
+    {
+      "id": "b0810",
+      "name": "b0810"
+    },
+    {
+      "id": "b0811",
+      "name": "b0811"
+    },
+    {
+      "id": "b1761",
+      "name": "b1761"
+    },
+    {
+      "id": "b1524",
+      "name": "b1524"
+    },
+    {
+      "id": "b1812",
+      "name": "b1812"
+    },
+    {
+      "id": "b0485",
+      "name": "b0485"
+    },
+    {
+      "id": "b3213",
+      "name": "b3213"
+    },
+    {
+      "id": "b3212",
+      "name": "b3212"
+    },
+    {
+      "id": "b4077",
+      "name": "b4077"
+    },
+    {
+      "id": "b2029",
+      "name": "b2029"
+    },
+    {
+      "id": "b0875",
+      "name": "b0875"
+    },
+    {
+      "id": "b1136",
+      "name": "b1136"
+    },
+    {
+      "id": "b4015",
+      "name": "b4015"
+    },
+    {
+      "id": "b2133",
+      "name": "b2133"
+    },
+    {
+      "id": "b1380",
+      "name": "b1380"
+    },
+    {
+      "id": "b4014",
+      "name": "b4014"
+    },
+    {
+      "id": "b2976",
+      "name": "b2976"
+    },
+    {
+      "id": "b3236",
+      "name": "b3236"
+    },
+    {
+      "id": "b1479",
+      "name": "b1479"
+    },
+    {
+      "id": "b2463",
+      "name": "b2463"
+    },
+    {
+      "id": "b2286",
+      "name": "b2286"
+    },
+    {
+      "id": "b2279",
+      "name": "b2279"
+    },
+    {
+      "id": "b2276",
+      "name": "b2276"
+    },
+    {
+      "id": "b2280",
+      "name": "b2280"
+    },
+    {
+      "id": "b2288",
+      "name": "b2288"
+    },
+    {
+      "id": "b2284",
+      "name": "b2284"
+    },
+    {
+      "id": "b2287",
+      "name": "b2287"
+    },
+    {
+      "id": "b2281",
+      "name": "b2281"
+    },
+    {
+      "id": "b2277",
+      "name": "b2277"
+    },
+    {
+      "id": "b2285",
+      "name": "b2285"
+    },
+    {
+      "id": "b2282",
+      "name": "b2282"
+    },
+    {
+      "id": "b2278",
+      "name": "b2278"
+    },
+    {
+      "id": "b2283",
+      "name": "b2283"
+    },
+    {
+      "id": "b3962",
+      "name": "b3962"
+    },
+    {
+      "id": "b1602",
+      "name": "b1602"
+    },
+    {
+      "id": "b1603",
+      "name": "b1603"
+    },
+    {
+      "id": "b0451",
+      "name": "b0451"
+    },
+    {
+      "id": "b0114",
+      "name": "b0114"
+    },
+    {
+      "id": "b0115",
+      "name": "b0115"
+    },
+    {
+      "id": "b3916",
+      "name": "b3916"
+    },
+    {
+      "id": "b1723",
+      "name": "b1723"
+    },
+    {
+      "id": "b0902",
+      "name": "b0902"
+    },
+    {
+      "id": "b0903",
+      "name": "b0903"
+    },
+    {
+      "id": "b2579",
+      "name": "b2579"
+    },
+    {
+      "id": "b3114",
+      "name": "b3114"
+    },
+    {
+      "id": "b3952",
+      "name": "b3952"
+    },
+    {
+      "id": "b3951",
+      "name": "b3951"
+    },
+    {
+      "id": "b4025",
+      "name": "b4025"
+    },
+    {
+      "id": "b2926",
+      "name": "b2926"
+    },
+    {
+      "id": "b0767",
+      "name": "b0767"
+    },
+    {
+      "id": "b0755",
+      "name": "b0755"
+    },
+    {
+      "id": "b3612",
+      "name": "b3612"
+    },
+    {
+      "id": "b4395",
+      "name": "b4395"
+    },
+    {
+      "id": "b3493",
+      "name": "b3493"
+    },
+    {
+      "id": "b2987",
+      "name": "b2987"
+    },
+    {
+      "id": "b3956",
+      "name": "b3956"
+    },
+    {
+      "id": "b3403",
+      "name": "b3403"
+    },
+    {
+      "id": "b1702",
+      "name": "b1702"
+    },
+    {
+      "id": "b2297",
+      "name": "b2297"
+    },
+    {
+      "id": "b2458",
+      "name": "b2458"
+    },
+    {
+      "id": "b1676",
+      "name": "b1676"
+    },
+    {
+      "id": "b1854",
+      "name": "b1854"
+    },
+    {
+      "id": "b4301",
+      "name": "b4301"
+    },
+    {
+      "id": "b3386",
+      "name": "b3386"
+    },
+    {
+      "id": "b2914",
+      "name": "b2914"
+    },
+    {
+      "id": "b4090",
+      "name": "b4090"
+    },
+    {
+      "id": "b0722",
+      "name": "b0722"
+    },
+    {
+      "id": "b0724",
+      "name": "b0724"
+    },
+    {
+      "id": "b0721",
+      "name": "b0721"
+    },
+    {
+      "id": "b0723",
+      "name": "b0723"
+    },
+    {
+      "id": "b0728",
+      "name": "b0728"
+    },
+    {
+      "id": "b0729",
+      "name": "b0729"
+    },
+    {
+      "id": "b2464",
+      "name": "b2464"
+    },
+    {
+      "id": "b0008",
+      "name": "b0008"
+    },
+    {
+      "id": "b2935",
+      "name": "b2935"
+    },
+    {
+      "id": "b2465",
+      "name": "b2465"
+    },
+    {
+      "id": "b3919",
+      "name": "b3919"
+    }
+  ],
+  "version": "1"
+}

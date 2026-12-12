@@ -1,0 +1,22 @@
+# R build and package artifacts
+src/Makevars
+src/Makevars.win
+src/highs_build/
+src/highs_install/
+*.o
+*.so
+*.dll
+src/*.rds
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rcheck/
+*.tar.gz
+!src/highs_src.tar.gz
+
+# Local environment and standalone tutorials
+.pixi/
+.vscode/
+.quarto/
+tutorials/

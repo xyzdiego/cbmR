@@ -1,0 +1,7 @@
+BasedOnStyle: Google
+ColumnLimit: 80
+IndentWidth: 2
+AccessModifierOffset: -1
+AllowShortIfStatementsOnASingleLine: false
+AllowShortLoopsOnASingleLine: false
+Standard: c++17

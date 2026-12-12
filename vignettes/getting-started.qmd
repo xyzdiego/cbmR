@@ -1,0 +1,178 @@
+---
+title: "Getting Started with cbmR"
+format:
+  html:
+    toc: true
+    minimal: true
+    fig-dpi: 110
+vignette: >
+  %\VignetteIndexEntry{Getting Started with cbmR}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+This vignette introduces the `MetabolicModel` class and core stoichiometric
+workflows in `cbmR` using the bundled *Escherichia coli* core model
+(72 metabolites, 95 reactions, 137 genes).
+
+## Coming from other COBRA toolkits
+
+If you have used `cobrapy`, `COBREXA.jl`, or the MATLAB `COBRA Toolbox`, the
+table below maps common operations to their `cbmR` equivalents:
+
+| Task | cobrapy | COBREXA.jl | COBRA Toolbox | cbmR |
+| :--- | :--- | :--- | :--- | :--- |
+| Load model | `read_sbml_model` | `load_model` | `readCbModel` | `read_model` |
+| Write model | `write_sbml_model` | `save_model` | `writeCbModel` | `write_model` |
+| FBA / pFBA | `optimize` / `pfba` | `flux_balance_analysis` / `linear_parsimonious_flux_balance_analysis` | `optimizeCbModel` | `run_fba` / `run_pfba` |
+| FVA | `flux_variability_analysis` | `flux_variability_analysis` | `fluxVariability` | `run_fva` |
+| Loopless FBA | `loopless_solution` | `loopless_flux_balance_analysis` | `optimizeCbModel(..., allowLoops=false)` | `run_loopless_fba` |
+| Single KO | `single_gene_deletion` | `gene_knockouts` | `singleGeneDeletion` | `simulate_gene_ko` |
+| Double KO | `double_gene_deletion` | `gene_knockouts` | `doubleGeneDeletion` | `simulate_double_gene_ko` |
+| Dead ends | `find_dead_ends` | -- | `detectDeadEnds` | `find_dead_ends` |
+| Blocked rxns | `find_blocked_reactions` | `flux_variability_analysis` | `findBlockedReaction` | `find_blocked_reactions` |
+| MOMA | `moma` | `metabolic_adjustment_minimization_analysis` | `MOMA` | `run_moma` |
+| Minimal medium | `minimal_medium` | `medium_optimization_analysis` | `minMedia` | `find_minimal_media` |
+
+## Loading models and inspecting `MetabolicModel`
+
+`read_model()` dispatches by file extension (`.json`, `.xml`, `.sbml`, `.mat`,
+or `.mtx`). Both BiGG JSON and SBML Level 3 FBC v2 copies of *E. coli* core are
+installed under `inst/extdata/`.
+
+```{r load-model}
+library(cbmR)
+
+json_path <- system.file("extdata", "ecoli_core.json", package = "cbmR")
+sbml_path <- system.file("extdata", "ecoli_core.xml", package = "cbmR")
+
+mod <- read_model(json_path)
+mod_sbml <- read_model(sbml_path)
+mod
+
+head(data.frame(
+  rxn_id = mod$rxn_ids[1:6],
+  lb = mod$lb[1:6],
+  ub = mod$ub[1:6],
+  gpr = mod$gpr[1:6],
+  stringsAsFactors = FALSE
+))
+```
+
+Because `MetabolicModel` is an `R6` reference class, `set_bounds()` and
+`set_objective()` update vectors in place without copying the sparse
+stoichiometric matrix `S`. Whenever you want to branch off an independent
+condition, call `mod$clone(deep = TRUE)`.
+
+## Aerobic vs. anaerobic FBA, pFBA, and dual sensitivities
+
+Closing oxygen uptake (`EX_o2_e` lower bound set to `0`) switches the model
+from aerobic respiration to mixed-acid fermentation. Comparing `run_fba()` with
+`run_pfba()` shows how parsimonious FBA minimizes total L1 flux while preserving
+the optimal growth rate.
+
+```{r fba-pfba}
+fba_aer <- run_fba(mod)
+pfba_aer <- run_pfba(mod)
+
+mod_ana <- mod$clone(deep = TRUE)
+mod_ana$set_bounds("EX_o2_e", lb = 0.0)
+fba_ana <- run_fba(mod_ana)
+
+cat(sprintf(
+  "Aerobic growth   : %.6f h^-1 (FBA L1 = %.2f | pFBA L1 = %.2f)\n",
+  fba_aer$obj_val,
+  sum(abs(fba_aer$fluxes$flux)),
+  pfba_aer$l1_norm
+))
+cat(sprintf("Anaerobic growth : %.6f h^-1\n", fba_ana$obj_val))
+
+# Largest metabolite shadow prices (marginal growth value per unit metabolite)
+sp_top <- fba_aer$metabolites[
+  order(abs(fba_aer$metabolites$shadow_price), decreasing = TRUE),
+]
+head(sp_top, 5)
+
+# Nonzero reduced costs on active bound constraints
+rc_top <- fba_aer$fluxes[
+  order(abs(fba_aer$fluxes$reduced_cost), decreasing = TRUE),
+]
+head(rc_top[, c("rxn_id", "flux", "reduced_cost")], 5)
+```
+
+## Parallel FVA, structural diagnostics, and synthetic lethality
+
+`run_fva()` runs warm-started Primal Simplex problems in parallel via OpenMP
+(using `n_threads = 2L` here to stay within CRAN check limits). On the same
+model we can detect dead-end metabolites, blocked reactions, essential genes,
+and synthetic lethal gene pairs.
+
+```{r fva-diagnostics}
+fva <- run_fva(mod, opt_frac = 0.95, n_threads = 2L)
+var_rxns <- fva[fva$span > 1e-4, ]
+cat(sprintf("Reactions with flux span > 1e-4: %d\n", nrow(var_rxns)))
+head(var_rxns[order(var_rxns$span, decreasing = TRUE), ], 5)
+
+if (requireNamespace("ggplot2", quietly = TRUE)) {
+  fva$opt_flux <- fba_aer$fluxes$flux
+  plot_fva(fva, top_n = 15L)
+}
+
+de <- find_dead_ends(mod)
+blk <- find_blocked_reactions(mod, n_threads = 2L)
+cat(sprintf(
+  "Dead-end metabolites: %d (no-prod: %d, no-cons: %d) | Blocked rxns: %d\n",
+  length(de$dead_end_mets),
+  length(de$root_no_production),
+  length(de$root_no_consumption),
+  blk$n_blocked
+))
+
+# Single-gene essentiality and synthetic lethal screening
+sko <- simulate_gene_ko(mod, n_threads = 2L)
+n_ess <- sum(sko$obj_val <= 0.01 * fba_aer$obj_val, na.rm = TRUE)
+
+sl_pairs <- simulate_double_gene_ko(
+  mod,
+  lethal_frac = 0.01,
+  only_lethal = TRUE,
+  n_threads = 2L
+)
+cat(sprintf(
+  "Essential single genes: %d | Synthetic lethal pairs: %d\n",
+  n_ess, nrow(sl_pairs)
+))
+head(sl_pairs[, c("gene_1", "gene_2", "obj_val", "epistasis")], 5)
+```
+
+## Batch dFBA and SBML round-trip export
+
+`run_dfba()` couples Michaelis-Menten glucose uptake to sequential FBA solves
+over a time grid. Modified models can be exported back to SBML Level 3 FBC v2
+or BiGG JSON via `write_model()`.
+
+```{r dfba-roundtrip}
+dfba_res <- run_dfba(
+  model = mod,
+  bio_rxn = "Biomass_Ecoli_core",
+  sub_rxns = "EX_glc__D_e",
+  init_biomass = 0.1,
+  init_substrates = 10.0,
+  vmax = 10.0,
+  km = 0.5,
+  time_grid = seq(0.0, 6.0, by = 0.5),
+  method = "soa"
+)
+tail(dfba_res, 4)
+
+tmp_xml <- tempfile(fileext = ".xml")
+write_model(mod_ana, tmp_xml)
+mod_rt <- read_model(tmp_xml)
+unlink(tmp_xml)
+
+fba_rt <- run_fba(mod_rt)
+cat(sprintf(
+  "SBML round-trip objective difference: %.2e\n",
+  abs(fba_rt$obj_val - fba_ana$obj_val)
+))
+```

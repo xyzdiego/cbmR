@@ -1,0 +1,216 @@
+---
+title: "Strain Design and Perturbation Modeling"
+format:
+  html:
+    toc: true
+    minimal: true
+    fig-dpi: 110
+vignette: >
+  %\VignetteIndexEntry{Strain Design and Perturbation Modeling}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+Predicting how a metabolic network responds to genetic deletions and choosing
+interventions that couple chemical production to growth require QP and MILP
+formulations beyond standard FBA. This article walks through MOMA, ROOM,
+OptKnock, OptForce, Minimal Cut Sets, and minimal media optimization in `cbmR`.
+
+## Predicting short-term knockout phenotypes: MOMA vs. ROOM
+
+Standard FBA assumes a mutant immediately achieves maximal growth rate. In
+contrast, **MOMA** (`run_moma()`) minimizes the squared Euclidean distance from
+a wild-type flux distribution, while **ROOM** (`run_room()`) solves a MILP that
+minimizes the count of reactions whose flux leaves a wild-type tolerance band.
+
+Below we simulate deleting alcohol dehydrogenase (`ALCD2x`) and D-lactate
+dehydrogenase (`LDH_D`) in anaerobic *E. coli* core.
+
+```{r moma-room}
+library(cbmR)
+
+json_path <- system.file("extdata", "ecoli_core.json", package = "cbmR")
+mod <- read_model(json_path)
+
+mod_ana <- mod$clone(deep = TRUE)
+mod_ana$set_bounds("EX_o2_e", lb = 0.0)
+wt_pfba <- run_pfba(mod_ana)
+
+mod_mut <- mod_ana$clone(deep = TRUE)
+mod_mut$set_bounds(c("ALCD2x", "LDH_D"), lb = 0.0, ub = 0.0)
+
+res_moma <- run_moma(mod_mut, wt_pfba)
+res_room <- run_room(
+  mod_mut,
+  wt_pfba,
+  delta = 0.03,
+  eps = 1e-3,
+  time_limit = 15.0
+)
+
+bio_moma <- res_moma$fluxes$flux[res_moma$fluxes$rxn_id == "Biomass_Ecoli_core"]
+bio_room <- res_room$fluxes$flux[res_room$fluxes$rxn_id == "Biomass_Ecoli_core"]
+
+cat(sprintf(
+  "MOMA -> status: %s | L2 distance: %.4f | biomass: %.4f\n",
+  res_moma$status, res_moma$distance, bio_moma
+))
+cat(sprintf(
+  "ROOM -> status: %s | changed rxns: %d | biomass: %.4f\n",
+  res_room$status, length(res_room$changed_rxns), bio_room
+))
+```
+
+## Growth-coupled knockouts with OptKnock
+
+`run_optknock()` reformulates the bilevel knockout problem as a single-level
+MILP using strong LP duality. Here we search an eight-reaction candidate pool
+for up to two deletions that maximize succinate secretion (`EX_succ_e`) while
+maintaining a minimum biomass flux of `0.1` h^-1.
+
+```{r optknock}
+candidates <- c(
+  "ALCD2x", "LDH_D", "PFL", "ACKr", "PTAr", "FUM", "SUCDi", "CYTBD"
+)
+ok_res <- run_optknock(
+  model = mod,
+  bio_rxn = "Biomass_Ecoli_core",
+  target_rxn = "EX_succ_e",
+  candidate_rxns = candidates,
+  max_ko = 2L,
+  min_bio = 0.1,
+  time_limit = 20.0
+)
+
+cat(sprintf("OptKnock status : %s (mip_gap = %.2e)\n",
+            ok_res$status, ok_res$mip_gap))
+cat(sprintf("Deletions       : %s\n", paste(ok_res$ko_rxns, collapse = ", ")))
+cat(sprintf("Succinate flux  : %.4f | Biomass: %.4f\n",
+            ok_res$target_flux, ok_res$biomass_flux))
+```
+
+## Worst-case guaranteed design with OptForce
+
+OptKnock adopts an optimistic tie-breaking assumption when alternate optimal
+growth states exist. **OptForce** instead maximizes the *worst-case* minimum
+production flux across all growth-optimal states. First `find_must_sets()`
+identifies first- and second-order reactions (`MUST_U`, `MUST_L`, `MUST_UU`,
+`MUST_LL`, `MUST_UL`) whose fluxes must shift between the wild-type and
+overproducing phenotypes; then `run_optforce()` selects up to `max_k`
+up-regulations, down-regulations, or knockouts.
+
+```{r optforce}
+# Compact branching network illustrating MUST sets and FORCE selection
+s_toy <- matrix(
+  c(
+    1, -1, -1,  0,
+    0,  1,  1, -1
+  ),
+  nrow = 2,
+  byrow = TRUE
+)
+mod_toy <- MetabolicModel$new(
+  S = s_toy,
+  lb = c(0, 0, 0, 0),
+  ub = c(10, 10, 10, 10),
+  c = c(0, 0, 0, 1),
+  rxn_ids = c("v_in", "v_byprod", "v_target", "v_bio"),
+  met_ids = c("A", "B")
+)
+
+wt_fva <- data.frame(
+  rxn_id = mod_toy$rxn_ids,
+  min_flux = c(0, 0, 0, 0),
+  max_flux = c(10, 10, 2, 10),
+  stringsAsFactors = FALSE
+)
+op_fva <- data.frame(
+  rxn_id = mod_toy$rxn_ids,
+  min_flux = c(8, 0, 8, 8),
+  max_flux = c(10, 2, 10, 10),
+  stringsAsFactors = FALSE
+)
+
+must_res <- find_must_sets(
+  model = mod_toy,
+  wt_fva = wt_fva,
+  op_fva = op_fva,
+  second_order = TRUE,
+  n_threads = 2L
+)
+cat("MUST_U:", paste(must_res$must_u, collapse = ", "), "\n")
+cat("MUST_L:", paste(must_res$must_l, collapse = ", "), "\n")
+
+force_res <- run_optforce(
+  model = mod_toy,
+  bio_rxn = "v_bio",
+  target_rxn = "v_target",
+  must_sets = must_res,
+  max_k = 1L,
+  min_bio = 1.0,
+  time_limit = 15.0
+)
+cat(sprintf(
+  "OptForce -> status: %s | up-regulate: %s | guaranteed flux: %.2f\n",
+  force_res$status,
+  paste(force_res$up_regulated, collapse = ", "),
+  force_res$guaranteed_target_flux
+))
+```
+
+## Minimal Cut Sets and minimal growth media
+
+To find the smallest reaction cut that renders an undesired phenotype
+infeasible, `find_mcs()` solves the Farkas dual system as a MILP. Conversely,
+`find_minimal_media()` finds the smallest subset of external exchange uptakes
+needed to sustain a target fraction of optimal growth.
+
+```{r mcs-and-media}
+core_cands <- c("GLCpts", "PGI", "PFK", "GAPD", "ENO", "PYK", "CS", "ATPS4r")
+mcs_res <- find_mcs(
+  model = mod,
+  target_rxn = "Biomass_Ecoli_core",
+  min_flux = 0.1,
+  candidate_rxns = core_cands,
+  max_size = 2L,
+  time_limit = 15.0
+)
+cat(sprintf(
+  "MCS -> status: %s | size: %d | cut: %s\n",
+  mcs_res$status, mcs_res$cut_size, paste(mcs_res$cut_rxns, collapse = ", ")
+))
+
+mm_res <- find_minimal_media(mod, min_bio_frac = 0.9, time_limit = 15.0)
+cat(sprintf(
+  "Minimal medium -> status: %s | required substrates: %d\n",
+  mm_res$status, mm_res$n_substrates
+))
+mm_res$media
+```
+
+## Phenotypic production envelopes
+
+To visualize the trade-off between growth rate and byproduct secretion across
+the entire feasible biomass range, `production_envelope()` sweeps fixed growth
+rates in parallel (`n_threads = 2L`), computes theoretical yields, and
+classifies growth coupling (`"growth_coupled"`, `"potential"`, or `"blocked"`):
+
+```{r production-envelope}
+env_ac <- production_envelope(
+  model = mod,
+  target_rxn = "EX_ac_e",
+  n_points = 15L,
+  n_threads = 2L
+)
+cat(sprintf(
+  "Acetate envelope -> coupling: %s | max flux: %.2f mmol/gDW/h\n",
+  attr(env_ac, "coupling"),
+  max(env_ac$max_flux, na.rm = TRUE)
+))
+head(env_ac[, c("primary_flux", "min_flux", "max_flux", "yield")], 5)
+
+if (requireNamespace("ggplot2", quietly = TRUE)) {
+  wt_fba <- run_fba(mod)
+  plot_production_envelope(env_ac, wt_point = c(wt_fba$obj_val, 0.0))
+}
+```

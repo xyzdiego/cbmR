@@ -1,0 +1,94 @@
+url: https://xyzdiego.github.io/cbmR/
+llm-docs: false
+template:
+  bootstrap: 5
+
+navbar:
+  structure:
+    left: [intro, reference, articles]
+    right: [search, github]
+  components:
+    articles:
+      text: Articles
+      menu:
+        - text: Getting Started with cbmR
+          href: articles/getting-started.html
+        - text: Strain Design and Perturbation Modeling
+          href: articles/strain-design.html
+        - text: Transcriptomic Integration, Thermodynamics, and Network Topology
+          href: articles/omics-and-networks.html
+
+reference:
+  - title: Model Container and I/O
+    desc: R6 sparse model class and multi-format readers and writers.
+    contents:
+      - MetabolicModel
+      - read_model
+      - write_model
+      - read_sbml_model
+      - write_sbml_model
+      - read_json_model
+      - write_json_model
+      - read_mat_model
+      - write_mat_model
+      - read_mtx_model
+      - read_cbm_fixture
+
+  - title: Flux and Dynamic Analysis
+    desc: Steady-state LP optimization, variability bounds, and batch dFBA.
+    contents:
+      - run_fba
+      - run_pfba
+      - run_fva
+      - run_loopless_fba
+      - run_loopless_fva
+      - run_dfba
+      - production_envelope
+      - phenotypic_phase_plane
+      - run_robustness_analysis
+
+  - title: Genetics and Structural Diagnostics
+    desc: Knockout screening, dead-end detection, blocked reactions, and minimal media.
+    contents:
+      - simulate_gene_ko
+      - simulate_double_gene_ko
+      - find_dead_ends
+      - find_blocked_reactions
+      - find_minimal_media
+
+  - title: Perturbation and Strain Design
+    desc: Mutant flux prediction and bilevel/dual metabolic engineering solvers.
+    contents:
+      - run_moma
+      - run_room
+      - run_optknock
+      - find_must_sets
+      - run_optforce
+      - find_mcs
+
+  - title: Omics, Thermodynamics, and Network Topology
+    desc: Expression mapping, context-specific reconstruction, TMFA, ACHRS, and graph proximity.
+    contents:
+      - map_gene_expression
+      - run_eflux
+      - run_gimme
+      - run_imat
+      - run_tinit
+      - run_tmfa
+      - run_smoment
+      - analyze_proteome_allocation
+      - run_achrs
+      - build_metabolic_graph
+      - calc_network_proximity
+
+  - title: Visualization
+    desc: Optional ggplot2 plotting helpers for flux ranges, trajectories, sampling, and subnetworks.
+    contents:
+      - plot_fva
+      - plot_flux_comparison
+      - plot_dfba
+      - plot_achrs_distributions
+      - plot_subnetwork
+      - plot_production_envelope
+      - plot_phase_plane
+      - plot_proteome_allocation

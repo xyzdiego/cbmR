@@ -1,0 +1,5 @@
+#!/bin/sh
+# Remove generated build artifacts for R CMD check
+
+rm -rf src/highs_build src/highs_install
+rm -f src/Makevars src/Makevars.win src/*.o src/*.so src/*.dll
