@@ -56,32 +56,71 @@ if [ -z "${HIGHS_LIBS}" ]; then
     PKG_DIR=$(pwd -W 2>/dev/null || pwd)
   fi
 
-  echo "Building bundled HiGHS on Windows (MinGW Makefiles)..."
+  echo "Building bundled HiGHS on Windows (Unix Makefiles)..."
   rm -rf src/highs_build src/highs_install
   mkdir -p src/highs_build src/highs_install
   tar -xzf src/highs_src.tar.gz -C src/highs_build
 
-  MAKE_ARG=""
-  if command -v mingw32-make >/dev/null 2>&1; then
-    MAKE_BIN=$(command -v mingw32-make)
-  elif command -v make >/dev/null 2>&1; then
-    MAKE_BIN=$(command -v make)
-  else
-    MAKE_BIN=""
-  fi
-  if [ -n "${MAKE_BIN}" ]; then
-    if command -v cygpath >/dev/null 2>&1; then
-      MAKE_BIN=$(cygpath -m "${MAKE_BIN}")
+  resolve_win_bin() {
+    cand="$1"
+    resolved=$(command -v "${cand}" 2>/dev/null || true)
+    if [ -z "${resolved}" ] && [ -x "${cand}" ]; then
+      resolved="${cand}"
     fi
-    MAKE_ARG="-DCMAKE_MAKE_PROGRAM=${MAKE_BIN}"
+    if [ -n "${resolved}" ]; then
+      case "${resolved}" in
+        *.exe|*.EXE) ;;
+        *)
+          if [ -f "${resolved}.exe" ]; then
+            resolved="${resolved}.exe"
+          fi
+          ;;
+      esac
+      if command -v cygpath >/dev/null 2>&1; then
+        resolved=$(cygpath -m "${resolved}")
+      fi
+    fi
+    printf '%s' "${resolved}"
+  }
+
+  R_BIN=""
+  if [ -n "${R_HOME:-}" ]; then
+    if [ -x "${R_HOME}/bin${R_ARCH_BIN:-}/R.exe" ]; then
+      R_BIN="${R_HOME}/bin${R_ARCH_BIN:-}/R.exe"
+    elif [ -x "${R_HOME}/bin/R.exe" ]; then
+      R_BIN="${R_HOME}/bin/R.exe"
+    elif [ -x "${R_HOME}/bin/R" ]; then
+      R_BIN="${R_HOME}/bin/R"
+    fi
   fi
 
-  "${CMAKE_BIN}" -G "MinGW Makefiles" \
+  RAW_CC=""
+  RAW_CXX=""
+  if [ -n "${R_BIN}" ]; then
+    RAW_CC=$("${R_BIN}" CMD config CC 2>/dev/null || true)
+    RAW_CXX=$("${R_BIN}" CMD config CXX 2>/dev/null || true)
+    RAW_CC=$(printf '%s\n' "${RAW_CC}" | awk '{print $1}')
+    RAW_CXX=$(printf '%s\n' "${RAW_CXX}" | awk '{print $1}')
+  fi
+  [ -n "${RAW_CC}" ] || RAW_CC="gcc"
+  [ -n "${RAW_CXX}" ] || RAW_CXX="g++"
+
+  CC_BIN=$(resolve_win_bin "${RAW_CC}")
+  [ -n "${CC_BIN}" ] || CC_BIN="${RAW_CC}"
+  CXX_BIN=$(resolve_win_bin "${RAW_CXX}")
+  [ -n "${CXX_BIN}" ] || CXX_BIN="${RAW_CXX}"
+
+  MAKE_BIN=$(resolve_win_bin "make")
+  if [ -z "${MAKE_BIN}" ]; then
+    MAKE_BIN=$(resolve_win_bin "mingw32-make")
+  fi
+
+  set -- \
+    -G "Unix Makefiles" \
     -S "${PKG_DIR}/src/highs_build/highs" \
     -B "${PKG_DIR}/src/highs_build/build" \
-    -DCMAKE_SH="CMAKE_SH-NOTFOUND" \
-    -DCMAKE_C_COMPILER=gcc \
-    -DCMAKE_CXX_COMPILER=g++ \
+    -DCMAKE_C_COMPILER="${CC_BIN}" \
+    -DCMAKE_CXX_COMPILER="${CXX_BIN}" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_CXX_STANDARD=17 \
     -DBUILD_SHARED_LIBS=OFF \
@@ -95,8 +134,11 @@ if [ -z "${HIGHS_LIBS}" ]; then
     -DFORTRAN=OFF \
     -DCSHARP=OFF \
     -DCMAKE_INSTALL_LIBDIR=lib \
-    -DCMAKE_INSTALL_PREFIX="${PKG_DIR}/src/highs_install" \
-    ${MAKE_ARG}
+    -DCMAKE_INSTALL_PREFIX="${PKG_DIR}/src/highs_install"
+  if [ -n "${MAKE_BIN}" ]; then
+    set -- "$@" -DCMAKE_MAKE_PROGRAM="${MAKE_BIN}"
+  fi
+  "${CMAKE_BIN}" "$@"
 
   "${CMAKE_BIN}" --build "${PKG_DIR}/src/highs_build/build" \
     --config Release -j 2
