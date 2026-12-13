@@ -3,21 +3,37 @@
 #' Load a Metabolic Model from MatrixMarket and JSON Fixture Files
 #'
 #' Reads a pair of `<prefix>_S.mtx` and `<prefix>_meta.json` files into a
-#' `MetabolicModel` object.
+#' `MetabolicModel` object. If `<prefix_path>_S.mtx` does not exist locally,
+#' searches the installed package's `extdata/` directory so bundled fixture
+#' names such as `"textbook"` can be loaded directly.
 #'
-#' @param prefix_path Base path without the `_S.mtx` / `_meta.json` suffix.
+#' @param prefix_path Base path or bundled fixture name without the `_S.mtx` /
+#'   `_meta.json` suffix.
 #' @return A `MetabolicModel` instance.
 #'
 #' @importFrom Matrix readMM sparseMatrix
 #' @importFrom jsonlite fromJSON
 #' @export
 #' @examples
-#' prefix <- file.path(system.file("extdata", package = "cbmR"), "textbook")
-#' mod <- read_cbm_fixture(prefix)
+#' mod <- read_cbm_fixture("textbook")
 #' mod
 read_cbm_fixture <- function(prefix_path) {
-  if (!is.character(prefix_path) || length(prefix_path) != 1L) {
-    stop("`prefix_path` must be a length-1 character string.", call. = FALSE)
+  if (!is.character(prefix_path) || length(prefix_path) != 1L ||
+      is.na(prefix_path) || !nzchar(prefix_path)) {
+    stop(
+      "`prefix_path` must be a non-empty length-1 character string.",
+      call. = FALSE
+    )
+  }
+
+  if (!file.exists(paste0(prefix_path, "_S.mtx"))) {
+    ext_dir <- system.file("extdata", package = "cbmR")
+    if (nzchar(ext_dir)) {
+      pkg_prefix <- file.path(ext_dir, prefix_path)
+      if (file.exists(paste0(pkg_prefix, "_S.mtx"))) {
+        prefix_path <- pkg_prefix
+      }
+    }
   }
 
   mtx_path <- paste0(prefix_path, "_S.mtx")

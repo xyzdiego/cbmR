@@ -7,17 +7,19 @@
 read_cbm_fixture(prefix_path)
 }
 \arguments{
-\item{prefix_path}{Base path without the \verb{_S.mtx} / \verb{_meta.json} suffix.}
+\item{prefix_path}{Base path or bundled fixture name without the \verb{_S.mtx} /
+\verb{_meta.json} suffix.}
 }
 \value{
 A \code{MetabolicModel} instance.
 }
 \description{
 Reads a pair of \verb{<prefix>_S.mtx} and \verb{<prefix>_meta.json} files into a
-\code{MetabolicModel} object.
+\code{MetabolicModel} object. If \verb{<prefix_path>_S.mtx} does not exist locally,
+searches the installed package's \verb{extdata/} directory so bundled fixture
+names such as \code{"textbook"} can be loaded directly.
 }
 \examples{
-prefix <- file.path(system.file("extdata", package = "cbmR"), "textbook")
-mod <- read_cbm_fixture(prefix)
+mod <- read_cbm_fixture("textbook")
 mod
 }

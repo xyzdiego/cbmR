@@ -619,3 +619,24 @@ test_that("read_mat_model detects numeric osense = 1 as min", {
   m_min <- read_mat_model(tmp_mat)
   expect_equal(m_min$obj_sense, "min")
 })
+
+test_that("read_cbm_fixture resolves bundled extdata names automatically", {
+  mod_short <- read_cbm_fixture("textbook")
+  full_prefix <- file.path(
+    system.file("extdata", package = "cbmR"),
+    "textbook"
+  )
+  mod_full <- read_cbm_fixture(full_prefix)
+
+  expect_equal(mod_short$rxn_ids, mod_full$rxn_ids)
+  expect_equal(mod_short$met_ids, mod_full$met_ids)
+  expect_equal(
+    run_fba(mod_short)$obj_val,
+    run_fba(mod_full)$obj_val,
+    tolerance = 1e-8
+  )
+
+  expect_error(read_cbm_fixture(NA_character_), "non-empty")
+  expect_error(read_cbm_fixture(""), "non-empty")
+  expect_error(read_cbm_fixture("nonexistent_fixture_xyz"), "not found")
+})
