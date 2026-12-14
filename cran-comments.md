@@ -4,6 +4,8 @@
 * GitHub Actions (ubuntu-latest, R release)
 * GitHub Actions (macos-latest, R release)
 * GitHub Actions (windows-latest, R release)
+* CRAN Win-Builder (`devtools::check_win_devel()`, R-devel, x86_64-w64-mingw32, GCC 14.3.0)
+* CRAN Mac-Builder (`devtools::check_mac_release()`, R-release, aarch64-apple-darwin23, Apple clang 17.0.0)
 
 ## R CMD check results
 

@@ -1042,7 +1042,7 @@ Rcpp::List cpp_find_must_sets(
     std::vector<int> pair_ul_ab(n_pairs, 0);
     std::vector<int> pair_ul_ba(n_pairs, 0);
 
-    const int threads = (n_threads > 0) ? n_threads : 1;
+    [[maybe_unused]] const int threads = (n_threads > 0) ? n_threads : 1;
     reset_highs_scheduler();
 
 #ifdef _OPENMP

@@ -414,7 +414,7 @@ Rcpp::List cpp_solve_loopless_fva(
   for (HighsInt j = 0; j < n_col; ++j) {
     in_loop[j].store(0u, std::memory_order_relaxed);
   }
-  const int threads = (n_threads > 0) ? n_threads : 1;
+  [[maybe_unused]] const int threads = (n_threads > 0) ? n_threads : 1;
   reset_highs_scheduler(true);
 
 #ifdef _OPENMP

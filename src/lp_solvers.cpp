@@ -405,7 +405,7 @@ Rcpp::DataFrame cpp_solve_fva(
     }
   }
 
-  const int threads = (n_threads > 0) ? n_threads : 1;
+  [[maybe_unused]] const int threads = (n_threads > 0) ? n_threads : 1;
   reset_highs_scheduler();
 
 #ifdef _OPENMP

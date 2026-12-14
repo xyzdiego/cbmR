@@ -528,7 +528,7 @@ Rcpp::DataFrame cpp_single_gene_ko(
 
   std::vector<double> ko_obj(n_genes, z_wt);
   std::vector<std::string> ko_status(n_genes, wt_status);
-  const int threads = (n_threads > 0) ? n_threads : 1;
+  [[maybe_unused]] const int threads = (n_threads > 0) ? n_threads : 1;
   reset_highs_scheduler();
 
 #ifdef _OPENMP

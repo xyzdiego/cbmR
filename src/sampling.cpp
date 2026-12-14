@@ -160,7 +160,7 @@ Rcpp::List cpp_generate_warmup_pts(
   }
   const HighsBasis init_basis = h_init.getBasis();
 
-  const int threads = (n_threads > 0) ? n_threads : 1;
+  [[maybe_unused]] const int threads = (n_threads > 0) ? n_threads : 1;
   reset_highs_scheduler();
 
 #ifdef _OPENMP
@@ -306,7 +306,7 @@ Rcpp::NumericMatrix cpp_sample_achrs(
   Rcpp::NumericMatrix samples(n, n_samples);
   Eigen::Map<Eigen::MatrixXd> out_mat(samples.begin(), n, n_samples);
 
-  const int threads = (n_threads > 0) ? n_threads : 1;
+  [[maybe_unused]] const int threads = (n_threads > 0) ? n_threads : 1;
 
 #ifdef _OPENMP
 #pragma omp parallel num_threads(threads)

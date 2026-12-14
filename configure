@@ -96,6 +96,14 @@ if [ -z "${HIGHS_LIBS}" ]; then
   rm -rf src/highs_build src/highs_install
   mkdir -p src/highs_build src/highs_install
   tar -xzf src/highs_src.tar.gz -C src/highs_build
+  for cmf in src/highs_build/highs/CMakeLists.txt \
+             src/highs_build/highs/cmake/cpp-highs.cmake; do
+    if [ -f "${cmf}" ]; then
+      sed -e 's/set(CMAKE_CXX_STANDARD 11)/set(CMAKE_CXX_STANDARD 17)/g' \
+          -e 's/-std=c++11/-std=c++17/g' "${cmf}" > "${cmf}.tmp" && \
+        mv "${cmf}.tmp" "${cmf}"
+    fi
+  done
 
   CMAKE_CC_ARG=""
   CMAKE_CXX_ARG=""

@@ -231,7 +231,7 @@ Rcpp::DataFrame cpp_double_gene_ko(
   const int n_gpr_g = static_cast<int>(gpr_genes.size());
   std::vector<double> single_obj(n_gpr_g, z_wt);
   std::vector<double> gene_fitness(n_genes, 1.0);
-  const int threads = (n_threads > 0) ? n_threads : 1;
+  [[maybe_unused]] const int threads = (n_threads > 0) ? n_threads : 1;
   reset_highs_scheduler();
 
 #ifdef _OPENMP

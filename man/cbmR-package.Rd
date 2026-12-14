@@ -6,7 +6,7 @@
 \alias{cbmR-package}
 \title{cbmR: High-Performance Constraint-Based Metabolic Modeling}
 \description{
-High-performance constraint-based metabolic modeling in R built on 'R6' sparse models, a C++17 numerical core, 'OpenMP' parallelism, and the 'HiGHS' linear, quadratic, and mixed-integer solver. Implements 'FBA', 'pFBA', 'FVA', loopless 'FBA'/'FVA' ('CycleFreeFlux'), phenotypic production envelopes, 2D phase planes ('PhPP'), robustness analysis, 'dFBA', enzyme-constrained 'sMOMENT', 'MOMA', 'ROOM', 'OptKnock', 'OptForce', 'MCS', 'E-Flux', 'GIMME', 'iMAT', 'tINIT', 'TMFA', and 'ACHRS' flux sampling, along with synthetic lethality screening, minimal media optimization, topological diagnostics, metabolic network proximity, and model interoperability for 'JSON', 'SBML', 'MAT', and 'MTX' formats.
+High-performance constraint-based metabolic modeling in R built on 'R6' sparse models, a C++17 numerical core, 'OpenMP' parallelism, and the 'HiGHS' linear, quadratic, and mixed-integer solver. Implements 'FBA', 'pFBA', 'FVA', loop-free 'FBA'/'FVA' ('CycleFreeFlux'), phenotypic production envelopes, 2D phase planes ('PhPP'), robustness analysis, 'dFBA', enzyme-constrained 'sMOMENT', 'MOMA', 'ROOM', 'OptKnock', 'OptForce', 'MCS', 'E-Flux', 'GIMME', 'iMAT', 'tINIT', 'TMFA', and 'ACHRS' flux sampling, along with synthetic lethality screening, minimal media optimization, topological diagnostics, metabolic network proximity, and model interoperability for 'JSON', 'SBML', 'MAT', and 'MTX' formats.
 }
 \seealso{
 Useful links:

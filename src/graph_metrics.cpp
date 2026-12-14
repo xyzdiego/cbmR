@@ -206,7 +206,7 @@ Rcpp::NumericMatrix cpp_all_pairs_shortest_paths(
   const double inf = std::numeric_limits<double>::infinity();
   d_map.setConstant(inf);
 
-  const int threads = (n_threads > 0) ? n_threads : 1;
+  [[maybe_unused]] const int threads = (n_threads > 0) ? n_threads : 1;
 
 #ifdef _OPENMP
 #pragma omp parallel for schedule(dynamic) num_threads(threads)
@@ -475,7 +475,7 @@ Rcpp::List cpp_network_proximity(Rcpp::NumericMatrix dist_mat,
   }
 
   std::vector<double> perm_vals(n_perm, NA_REAL);
-  const int threads = (n_threads > 0) ? n_threads : 1;
+  [[maybe_unused]] const int threads = (n_threads > 0) ? n_threads : 1;
 
 #ifdef _OPENMP
 #pragma omp parallel num_threads(threads)

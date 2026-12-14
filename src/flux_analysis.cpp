@@ -210,7 +210,7 @@ Rcpp::List cpp_batch_lp_grid(const Rcpp::IntegerVector& s_p,
                                       "Notset");
   std::vector<double> out_sp(grid_cells, NA_REAL);
 
-  const int threads = (n_threads > 0) ? n_threads : 1;
+  [[maybe_unused]] const int threads = (n_threads > 0) ? n_threads : 1;
   const ObjSense base_sense =
       maximize ? ObjSense::kMaximize : ObjSense::kMinimize;
   reset_highs_scheduler(true);
